@@ -1,0 +1,499 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Q2. 채널별 적용 | 온라인 스토어</title><style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2430;--mut:#5f6b7a;--line:#e3e7ed;--acc:#2f6fed;--ok:#1f9d55;--wait:#8a94a3;--dec:#c47a00;--lock:#7a4fd6;--code:#f1f3f6}
+@media (prefers-color-scheme:dark){:root{--bg:#12151a;--card:#1b2027;--ink:#e6eaf0;--mut:#9aa5b4;--line:#2b323c;--acc:#6b9bff;--ok:#4cc38a;--wait:#7d8796;--dec:#f0b13a;--lock:#a98bf0;--code:#232a33}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+header.top{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);padding:10px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header.top .brand{font-weight:700}header.top .sp{flex:1}
+.unlock{display:flex;gap:6px;align-items:center;font-size:13px}
+.unlock input{padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:150px}
+.unlock button{padding:5px 10px;border:0;border-radius:6px;background:var(--lock);color:#fff;cursor:pointer}
+.unlock .st{color:var(--mut)}
+main{max-width:1180px;margin:0 auto;padding:24px 20px 60px}
+h1{font-size:26px;margin:4px 0 6px}.sub{color:var(--mut);margin:0 0 20px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:22px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.stat b{display:block;font-size:24px}.stat span{color:var(--mut);font-size:13px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--ok)}
+h2.sec{font-size:18px;margin:28px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.qcard{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--ink);transition:.15s}
+a.qcard:hover{border-color:var(--acc);text-decoration:none;transform:translateY(-2px)}
+.qcard .hd{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.qid{font-weight:700;font-size:13px;background:var(--code);padding:2px 8px;border-radius:5px}
+.badge{font-size:12px;padding:2px 8px;border-radius:20px;color:#fff}
+.b-done{background:var(--ok)}.b-wait{background:var(--wait)}.b-merged{background:var(--wait)}.b-doing{background:var(--acc)}.b-dec{background:var(--dec)}
+.qcard h3{margin:2px 0 6px;font-size:16px}.qcard p{margin:0;color:var(--mut);font-size:13.5px}
+.qcard .go{margin-top:10px;font-size:13px;color:var(--acc)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+.tw{overflow-x:auto;margin:10px 0}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--code)}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:12.5px}
+pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto}pre code{background:none;padding:0}
+.recent li{margin:3px 0}.recent .d{color:var(--mut);font-size:12.5px;margin-left:6px}
+.layout{display:grid;grid-template-columns:270px 1fr;gap:26px;align-items:start}
+nav.toc{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px}
+nav.toc .fh{font-weight:700;margin:10px 0 4px;font-size:13px;color:var(--mut)}nav.toc .fh:first-child{margin-top:0}
+nav.toc a{display:block;padding:3px 6px;border-radius:5px;color:var(--ink)}nav.toc a:hover{background:var(--code);text-decoration:none}
+.file{margin-bottom:34px}.file>h2{font-size:20px;border-bottom:2px solid var(--line);padding-bottom:6px}
+.topic{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 20px 14px;margin:14px 0;scroll-margin-top:70px}
+.topic>h3.tt{font-size:16.5px;margin:12px 0 6px;color:var(--acc)}
+.topic h3,.topic h4{font-size:15px}
+.locked{border:1px dashed var(--lock);border-radius:8px;padding:12px;margin:10px 0;color:var(--lock);font-size:13px;background:color-mix(in srgb,var(--lock) 6%,transparent)}
+.locked.inline{display:inline-block;padding:1px 8px;margin:0;border-radius:5px}
+.unlocked{border-left:3px solid var(--lock);padding-left:10px;margin:8px 0}
+.crumb{font-size:13px;margin-bottom:8px}
+.note{font-size:13px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0}
+img{max-width:100%;border-radius:8px}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
+@media (max-width:860px){.layout{grid-template-columns:1fr}nav.toc{position:static;max-height:none}}
+</style><script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad:true,theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});window.mermaid=mermaid;</script><script>
+const SALT="EHUY+ZwVtrEf0R3Rc9l3+Q==",ITER=150000;
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function keyOf(pw){const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+return crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(SALT),iterations:ITER,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);}
+async function unlockAll(pw,silent){const st=document.getElementById("lkst");const els=[...document.querySelectorAll(".locked")];
+if(!els.length){if(st)st.textContent="보호 항목 없음";return true;}
+try{const k=await keyOf(pw);for(const el of els){const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(el.dataset.iv)},k,b64(el.dataset.ct));
+const n=document.createElement(el.tagName==="SPAN"?"span":"div");n.className=el.tagName==="SPAN"?"":"unlocked";n.innerHTML=new TextDecoder().decode(pt);el.replaceWith(n);}
+sessionStorage.setItem("osp",pw);if(document.getElementById("lkrem")?.checked)localStorage.setItem("osp",pw);
+if(st)st.textContent="보호 내용 표시 중";const f=document.querySelector(".unlock form");if(f)f.style.display="none";
+if(window.mermaid){try{await mermaid.run({querySelector:".unlocked pre.mermaid"});}catch(e){}}return true;}
+catch(e){if(!silent&&st)st.textContent="비밀번호가 맞지 않음";return false;}}
+document.addEventListener("DOMContentLoaded",()=>{const f=document.querySelector(".unlock form");
+if(f)f.addEventListener("submit",e=>{e.preventDefault();unlockAll(document.getElementById("lkpw").value,false);});
+const saved=sessionStorage.getItem("osp")||localStorage.getItem("osp");if(saved)unlockAll(saved,true);});
+</script></head><body>
+<header class="top"><a class="brand" href="index.html">온라인 스토어 현황판</a><a href="roadmap.html">로드맵 전체</a><span class="sp"></span>
+<div class="unlock"><form><input id="lkpw" type="password" placeholder="보호 내용 비밀번호" autocomplete="current-password">
+<label title="이 브라우저에 저장"><input id="lkrem" type="checkbox"> 기억</label><button>표시</button></form><span id="lkst" class="st"></span></div></header>
+<main><div class="crumb"><a href="index.html">현황판</a> › Q2</div><h1>Q2. 채널별 적용 <span class="badge b-done">완료</span></h1><p class="sub">대표 온라인 스토어별 풀필먼트 적용 방법</p><div class="note"><b>로드맵 상태</b> · ✅ 11/29 완료 — `Q2_채널별적용\` 1단계: 스마트스토어 + 쿠팡 Wing, 자가 물류, 탑로더 배송비 3,000원 부과</div><div class="note">엑셀 원본(로컬 보관): <code>채널별적용_비교표_261129.xlsx</code></div><div class="layout"><nav class="toc"><div class="fh">채널별 풀필먼트 적용 보고서 (Q2)</div><a href="#f0-s0">개요</a><a href="#f0-s1">요약표</a><a href="#f0-s2">1. 전제</a><a href="#f0-s3">2. 공통 서류·절차</a><a href="#f0-s4">3. 채널별 적용</a><a href="#f0-s5">4. 품목별 주의</a><a href="#f0-s6">5. 연동 구조·OMS</a><a href="#f0-s7">6. 건당 손익 비교</a><a href="#f0-s8">7. 단계별 추천 채널 조합</a><a href="#f0-s9">8. Q1 미확인 항목 확인 결과</a><a href="#f0-s10">9. 남은 확인·결정 사항</a><div class="fh">출처 — Q2 채널별 적용 (조회 기준 2026-11-29)</div><a href="#f1-s0">개요</a><a href="#f1-s1">1. 공통 서류·세금</a><a href="#f1-s2">2. 네이버 스마트스토어·N배송</a><a href="#f1-s3">3. 쿠팡 Wing·로켓그로스</a><a href="#f1-s4">4. 오픈마켓</a><a href="#f1-s5">5. 자사몰</a><a href="#f1-s6">6. OMS·택배</a><a href="#f1-s7">7. 해외 채널</a><a href="#f1-s8">8. 품목 규정</a></nav><div><section class="file" id="f0"><h2>채널별 풀필먼트 적용 보고서 (Q2)</h2><p class="sub">원본 <code>Q2_채널별적용\채널별적용_보고서_261129.md</code> · 수정 11/29 21:36</p><div class="topic" id="f0-s0"><h3 class="tt">개요</h3><div class="locked" data-iv="/byLDOcydExmC/A+" data-ct="LGF0OyDBtnWclsPu7yLjDoc4cBeeBv3ZFIbD9XHn6A5hJzRyyCgF4rU0Pom7+ebOzUwBYATt5AW6gbV4/F03YRuRpHIOxLqrcXI+o3E+b1Spv0Ztpn47dNz0KDdCjAwTTH8FWGF8ew3XIQrFVnZOlsWv7U1rlPIKZ0j5o7MNHVVCuwvS8HAqdwr5iasYgv+ZFyDExs5FlzmSms+ezgVHnOecGrFB1x+coc7cdv+dgnAkkiprnHw/wu3Uuh904XClICTHfMuoO4f6/HwkdY+o/lYGS8fgFhqJ7OlsCL7Y6czn/vkdh3kjqZ1LVfxvxruUAoB7Vpo1ggkFG34ha6iUi7rrlle8Svic/Kh+w9jYI9MaeEvXjxwStWyPdarp32entzgQyVEKlqkX0VaVDx/fdBZQ3H312aYvgPNGsSrOsTG3DotgtLAKlQsr5EjPswkzKmlGN3OtO+CVJncEfwpkhCVKoJd1xTso70Gq1TOdDxtXhbpcltKTRHQ131isqSs3klaMG6DSy6x1waBnDrWATBt9McoQJ9R4YW7zMEaFNCno6UXkmQmm2A6prCXVCzJG8kSEZ8mVRDcKIrIytabuUbkzF9qE5OlgMkcHgTMerqZY3vgVO3FMRza5F/4BHX+QJZZ8ijjPE5k7v+zYT/rkYrT8c2HLS3MzhWKjikZqGZRnTFtInBtkOFEmM4riWDxKlbxUK6mt2v7I1eifb8XxvS5qF7Ls1Kq8lbyWmkolsrMs+vExZUGDNjt8tsgfEjZxQ9z9ZKI9gjsR67S4xoo+Kwq+6HCl/4aNqe8nKQwSmBn62/U7DRkfX2Ute/NNBICMVaDi9WNWhZCcuv9DRjwUVng0KQAriNck4MEPpMfCFCWBRlBT6taj3CgzT6gaU7nIffbW6Nh9h1hkqbxoRvdQmv/lrb8ESWuVzdRLxbGp7G021VK3eL2P4gaiGR1LiNZtIhhRHlovJBnPEdmghchwenceg2XQ5L5DgWTNatE+/SV4pAFpsl4yj1kuj7qFE/3Z31oo5XIl1aC7NuBY97ZePpmUPFOTc2k0N1TqpOJRofNan/GT+B/KguCNYZJcawH4eaZ7T5NlsWMfSBAQJG9AkdJKSoThg5upGnr9kgPmg6teYdEozj6B90Ck0g/W3YSqvmuHz3BLkmI262dfX9a/ydoQz8UjgpcML5Td6ZRFEwG0ET+5D/E6Jc6oMVrhnIgUorxvcoEOKmJn5R9xGyQxK2jT/miFlZn22zLCfQ6iG0yjx2at7xrEtQJuoAW5b4ffS4UuzFly70PWlLJ/NhXgTK3JTQoFuhRKIaS2eCIqmf8kCSrk1kBLzdYIRjZISz3/TtDOZlbyWGXhGoqnuM5gfqrTx15fOa+Ptzk2U6f8DlbWTW2xoIMWp5h8YeaCxa96zH9sVCz4kvo="><span class="lk-label">보호된 내용 (개인·영업정보) — 상단에서 비밀번호 입력 시 표시</span></div><hr /></div><div class="topic" id="f0-s1"><h3 class="tt">요약표</h3><div class="locked" data-iv="4eGa/KZZcZh8FcIB" data-ct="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"><span class="lk-label">보호된 내용 (개인·영업정보) — 상단에서 비밀번호 입력 시 표시</span></div><hr /></div><div class="topic" id="f0-s2"><h3 class="tt">1. 전제</h3><h3>1-1. 단계별 품목</h3><div class="locked" data-iv="SxA51SO8M0S8/6A2" data-ct="gJrAcx7HAb2CSFAZAmJit1QCqNN0vsgzNyxnysECmBddOeVv/AuI7pBwSwtnjx/TK1IiuNUWb0HcVH3p1zTqc0RHV0g3g0YqSYm7PCTPzWI9THiktx/rfA1W1POwNTsZoI7i7ZfTyHKk0GQt5RY4Eo2XvdpNsvN5UgdDE25meLz7pwNQSHy7Iv5RxQSQAaUPuzP7IBRNSokQ6VnD4y5ARJlne9l/Yo3y5LN6wWAnk2+l7YDTlb5rInKuowR7z1DnXp/yEpsFPn8fvMDwPrDrD/1/mo9ei5GC35vQKqJziMMIrfnWHrkdC79f3vIv7ikLPR4QaulQu/8rVlsEuiiKMp0SqyK7lVXc1ColxQcp+NMMyIjCStEjfRKAm63L3Oa08BKcuLaiah2JBQf6NkfO4mLq1DRRqxl1JqXt9QzvuWJ60NSAkrKBw9acLkUHOVH6Nk7CU+vLVmid9h93gOBbH2PAVm1W+rzjOfRrjeJ3EjefBGc0fvZiWxuCAShkd4aFprOnEsQzU5McG1if02FJiaiKLq/9O8EE0NaJqiS4BJBI8st6zaPHRH/c53T1w4yP0DwylI2I59Nbryjsy+tYg1iAYjYEfwPm0K2E/nQ5jVFCIVRUbH4nbfP0dtmdBlFuX2bBXQflDL8qKpLVeay8USaGkLW64LdXtCHf1aQbBR+tXT08J7RFjzz8PGHP7Zs+qYmxkCBf+tp0R+Pypz+Ej9xQ7ODW638MXtZrdvrjQyuxfzZgZnOu0qQCGsZBm9W8UbbwW+oKx07f6Vn+QR/zvKTeNp9GrmEpcqRcZp0+j+F7eH6dmXGxdyv5DZA7MDkSubvtz16sdPLPa3PsVgPADVkpscEO/xhjG0NUi4IjUCnUbiJU+PYMXdmt59lMjdEWCciTTogM51aWQwNVbbiPuQUoz1wREK1qo4acw6KB21vXS7uYbIMuD0wtG9kmp3FBr6hiPGhQkgPB3Q1IARzI3QTiktWgZJ2+HtaEM7sm4uIt3Mase3tHTziUVTbFwGUyG+kOHWA4zFcmHnH3CAJKGjylvW9RUCB0MjE+eUQ/xurqFdTZ4bT3dB2i5rhzZ9gAUWjlo++xLXLLmgux2wtTC58FMKznyChx+nX7RIKLm/2ZhI4pml1KtdKCgi4AfChL14ATje5GAzAtBgIr0HO8L8w51bmREHEpoXWSMtTJa7FRrZD2NSaCLqTFDCmGzXTvZosZeqeb3RzGf1leucYv5BnUoPMDeK4HFV33jGmus52mvb9cHJNHSuAm1ZafuXWs3jVxhxjAv5jrjna46CsrxnAm+OFAoR4R1oQ28pIIZkD/4Uuhw0VrCipHRPcS9yFUYN5kdBklLd5fWqFDOzbt04+NFOjNFarA/NDPvMG+vmLADSmK/Vn5yK4xzIzboZ5xMPPnx31MF3Cd8FS81wCDq9IGwlIg+H7jqBeGF0P3CJL9ehLefogAaNO9kS0DZwaIocy3FwLMdWcu8QcVbO1bhLLu/Z/laEuUkDsl7DtuHl3ZXSWRBVnZrULMVe8rXOV2s2OkJXxr0c5y7Pf1Pm18LLieuZM+FJpgFRXWrhi7Zlga2hqL77X9nZl68YgNHkNfe0H2lUz9BlcWKdiXo0kaj0bbDMgDf9MvDaq9ypqxJ4XwWZjc9xEH6+QT5xDDiRPENtcALH7864CpD2XC/0zuEKzJQ9awlV6nTRqwEuguGYbuRdxMcuBgfc6ddL/LlCEhbGq4amRdlmB+zmYyjKZvIglihjIAaKNCMW+BRT9McbiKu6jwmjJ9y6wv+pFoE3a6tcPRlbMAAw7to3TWpljV1IPPI+N4sqUvO3pO/CaJOJwEodRD/ljOmXX9lRfWBFaBt4r3lI5zHl5kBJCN99d4NjaaJDjiYmVkyQcZ"><span class="lk-label">보호된 내용 (개인·영업정보) — 상단에서 비밀번호 입력 시 표시</span></div><h3>1-2. 채널 선택 기준</h3><div class="locked" data-iv="N+bsgyJfiiurd0OE" data-ct="IXUAgE81cEiFSiOiZJ70iRY3trXjKn9rqYaOP2kjSYMD75YPLzrbXCFM4gZTvbwvV7gJWbRW8AYIz4EjxVRmORufmUzi3uVQpNd/371Y98qUJ5KdRxYKqv2hZkcY/E2Bmkdv7tRYXdNvAsWwRP53JUUYkeWBAx2MW+4sQm0/pNbUqtOFYrFh5o9MzaY2VOkVyQw6pgVN5M6ARUI04vnEidVFofTVbVkPxqLaURGtv5vzbEdfzGfpetDq+SkCKdUjSV6UGQDWCmg+GlJv7j20Lki4cWtjGSMfXPo7Jdd7di31/jDatBoTQNxA5Lap6Uh8V1MSZseewI8O2F18Tke+yQGiSue9N+u40mS0Vf1oaFsnhpCC+xAsThqyr7Kd9UCgzHsRAiO15UnbhFZlcbe5/TS8h7yjZ3EX9wyftGQ+Fag5Jxh2tpxiHItRxP7ZKXqEuLxyVs9xx4QXBFgfhtiqqtruRfm32Xldoe+fRGjiIwpPXKjzSvCM+PQM99BRoDZTXGVKXZEuD9SnrVhQ7N+JAAqzZb/TI7n9X6rGXWq/7RQKtSEOTzWib8hP+oe8z6wwqpmSCswYIDEAw7jDdI1V1KqmTCq0FBjsflrtU1fhILpPtHVW5xsA3IK/siYFZtry7r5FnJ3v2lkOwrfNVCZGYB8dq1Kqixkf1C+SanDd+KBTh9sKVpicHjcgsLIMXdTGCm+eH/nUYdlzqDO9kDcXpvbkrYYU7FbFvAP7rvYAW/mAeDXPQ91y7WGyXvZF+61IYyLGDl7qsfutP48oM4m7OnQijMujG4+4u7G2o9U9FBaJ1ujFAceY5Ti/LCZtuGwc2xSLN5M="><span class="lk-label">보호된 내용 (개인·영업정보) — 상단에서 비밀번호 입력 시 표시</span></div><hr /></div><div class="topic" id="f0-s3"><h3 class="tt">2. 공통 서류·절차</h3><h3>2-1. 순서</h3><pre class="mermaid">flowchart LR
+  A[회사 겸업 규정 확인] --&gt; B[사업자등록&lt;br/&gt;홈택스·간이과세 검토]
+  B --&gt; C[사업자 통관고유부호&lt;br/&gt;유니패스·중국 사입용]
+  B --&gt; D[사업자 통장]
+  D --&gt; E[스마트스토어 가입&lt;br/&gt;구매안전서비스 확인증]
+  E --&gt; F[통신판매업 신고&lt;br/&gt;정부24·3영업일]
+  F --&gt; G[쿠팡 Wing·기타 채널 입점]
+</pre><div class="tw"><table>
+<thead>
+<tr>
+<th>서류</th>
+<th>발급처</th>
+<th>비용</th>
+<th>필요 채널</th>
+<th>비고</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>사업자등록증</td>
+<td>홈택스</td>
+<td>0원</td>
+<td>전 채널(스마트스토어 개인 개설 제외)</td>
+<td>업종 전자상거래 소매업. 간이과세 기준 연 매출 1억400만 원(2차)</td>
+</tr>
+<tr>
+<td>사업자 통관고유부호</td>
+<td>관세청 유니패스</td>
+<td>0원</td>
+<td>중국 사입</td>
+<td>판매 목적 수입 필수(Q1-2 중국소싱)</td>
+</tr>
+<tr>
+<td>구매안전서비스 이용확인증</td>
+<td>스마트스토어·PG사</td>
+<td>0원</td>
+<td>통신판매업 신고용</td>
+<td>스마트스토어 판매자센터에서 발급</td>
+</tr>
+<tr>
+<td>통신판매업 신고증</td>
+<td>정부24(시·군·구)</td>
+<td>등록면허세 연 40,500원(인구 50만 이상), 매년 1/1 기준</td>
+<td>쿠팡·오픈마켓·자사몰 PG</td>
+<td>간이과세자·직전연도 50회 미만 면제(공정위 고시 2022-4호)</td>
+</tr>
+<tr>
+<td>통장 사본</td>
+<td>은행</td>
+<td>0원</td>
+<td>전 채널 정산</td>
+<td>사업자 명의 권장</td>
+</tr>
+<tr>
+<td>해외 판매용</td>
+<td>—</td>
+<td>—</td>
+<td>큐텐·쇼피(사업자등록증), Etsy·아마존(여권·해외결제 카드)</td>
+<td>엔화·달러 정산</td>
+</tr>
+</tbody>
+</table></div><h3>2-2. 겸업·세금</h3><div class="locked" data-iv="WW2+jniSNQvbBgKw" data-ct="PKviV0/jlXAtqGBWJDNpUOIrxaIEx2q2xRB2goqGq/kBLsilZ6OGdrcaI45PArziP6Rg1Ayxd6moBHut/syFt8MueUVx19nUW3I6veM+B+LGEnyq7w1zPpX9MSAG9tC2wi9UQgoNuKbYhUpxXhG8F6CsSr4YITKplYD4K7kryJvqUHhgxQ1UIJBxgBvTFT9bf8D0WAZEToOIlDoR/WfJyZ03UkxbikKgNXfiGOPnzb+uECe+/vyJNtlF/BlBboI2g6WxoRbWtK3yQWZlxgRueVqJA5Yhb1HKzifaJwH7rygS3pE32HCTEDsa1I5BjPWtoEDyp7HBUm4Uq0HsI9PVNbK/V3s1GWs/w1z99WuEt0qYCENECy5Vs1e1j3onduGd7SR679DH2UhLDjmcuhrffIHaMUcnRMB0KeeLjbp5dBbEKaIJPvUxRQYgo49ZzfF6hSOjWlfm4T08yiPh1j8aBsGWWSV9YM83lT2FkJedu4+U1jHzN0aD+c1U4vabN5jn2PVLOz+oQm0ovHbn1RVxWPEL2Z/THg=="><span class="lk-label">보호된 내용 (개인·영업정보) — 상단에서 비밀번호 입력 시 표시</span></div><hr /></div><div class="topic" id="f0-s4"><h3 class="tt">3. 채널별 적용</h3><h3>3-1. 네이버 스마트스토어</h3><div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>입점 조건</td>
+<td>개인 개설 가능(사업자 없이). 반복 판매는 사업자·통신판매업 필요</td>
+</tr>
+<tr>
+<td>판매 수수료</td>
+<td>판매 2.73%(VAT 별도, 2025-06-02 유입수수료 2% 폐지) + 주문관리 1.98%(영세)~3.63%(일반, VAT 포함). 판매자 마케팅 링크 유입 0.91%</td>
+</tr>
+<tr>
+<td>2025-10 인하</td>
+<td>영세 0.03%p·중소 0.02%p 인하 공지 → 인하 후 정확한 등급표 미확인</td>
+</tr>
+<tr>
+<td>고정비</td>
+<td>없음</td>
+</tr>
+<tr>
+<td>정산</td>
+<td>구매확정 다음 영업일, 빠른정산(집화 다음 날) 신청 가능</td>
+</tr>
+<tr>
+<td>배송비</td>
+<td>셀러 설정(유료·조건부 무료·묶음배송 그룹). 공식 도움말 세부 미확보</td>
+</tr>
+<tr>
+<td>초기 지원</td>
+<td>스타트제로 종료(2025-06) → '성장 마일리지'로 대체, 현행 조건 미확인</td>
+</tr>
+</tbody>
+</table></div><p><strong>풀필먼트 방식 (이 품목)</strong></p><div class="locked" data-iv="ikNBLpD4Rfjo95BM" data-ct="x3GRB1WCu0SGTswvF3Pg4sq8HMFqpTseGGvtGQ8i2FNFhzl2pU6CLFGGZw0CU3U/bh+bcfLS0tRz44BLnfhaQB8jsFFnYaqEyyw83UUQAXE5/Rm813wog5Y1RAPaaO74Gc1SkphpQw1JO5DXZ+nSNY5gg2gK/A48mugpuuRF3ZT3rIJA0JkJhC+hE0hclhkhPFdEu5VsqOsWMtOh6K2W+957jF73A1nW2URcTYslm4TxSDFp10ojAbbA19HszKYDOrI/5Nuy5e6vbcIaAb0AFrggaqD+pl4zRtgQJqA8KLVVJJ+IHsnnYJoPvJyWpt/p+DZ8UnRbBqzvxyNJBLm+byJypt1t2qilx9uKz3UyiDL8PJUNL0pmjkYAbcE3B7h2efh3hZvFB2O6iEQmBf8CF6BzbH6Fm+M2INjjRxc1Ke2aNv/f333BOqIbUrORpTXmaaJdnr+8e7KpZhrXQKVyA//v7vQiT8hLx21QW+AoREMfLY9nwzga2K+gLi0hDriLD6XQmHaRL49DhnMv60ivWvTuWy/Wh5ZwowVdlvRu06kWlYeP2tnPk2eqoAPEd/HnR/3Yuqk82kksIuH37rVS9juxW/12/7FM3hqj7fjXopw9RqlbXnO9L3Y2F3ov7FOwshqMlMe8ylYQDINihYcvhpjLMjh8skRVYaKb4OjE43wODIJ+FwS4+SpOujyL94wO2T9K6hkzA4mG82npnWCLR+zBDrY5zYtzPpYaaiRXyJQyDUPg10PsUsPUXZKYhDKZ4L5q277a+OLRUZXk0MSugNoAHwJ3lJ75obfBfCwP1ICZ0lwhLZULMPsmMaz6iphftUBijxuxVgGrn6fRdaxpzrigMACr0BT4IF47jUmZ4V9XQY8/WG8eIfrUWEet+Q=="><span class="lk-label">보호된 내용 (개인·영업정보) — 상단에서 비밀번호 입력 시 표시</span></div><p><strong>연동</strong></p><div class="tw"><table>
+<thead>
+<tr>
+<th>기능</th>
+<th>방법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>주문 수집</td>
+<td>판매자센터 엑셀 다운로드 / 커머스API(주문 조회 권한 + 호출 IP 등록) / OMS</td>
+</tr>
+<tr>
+<td>송장 자동화</td>
+<td>굿스플로(택배사 계약 코드 필요, Windows 전용) 또는 OMS 송장 일괄 업로드. 준등기 송장 연동 여부 미확인 → 수기 입력 가능성</td>
+</tr>
+<tr>
+<td>재고</td>
+<td>OMS 재고 차감(쿠팡과 공유)</td>
+</tr>
+</tbody>
+</table></div><p><strong>품목 주의</strong>: 저가품 배송비 부과 필수(4장). 상품명·가격 옆 '원산지: 중국', 상품정보제공고시(문구류) 작성</p><p><strong>적합도</strong>: 1단계 상 / 2단계 상</p><h3>3-2. 네이버 N배송(FBN)</h3><div class="locked" data-iv="UX389Lo3ECFtxax1" data-ct="PId7Liet8xcszAbqTWNCkbY3u22VuMP8asvSXwP4L2VTldT7maIxtaAA5mB4R5ilci/Xbndg6QvCdxyapsn9SdWvKGHExwvRoZGaAeTcpoNZ9+vrpgMTZLrzH+u+EsTLfEI9ReDu3fi24GRV/V/GhK107fA4o4jZ+GQYkpzjPm7NASs9Zz/wuuJKw+h2/9EQa8jbWy/VJ9BOFtEyicyEnr3ufM7G/ypKcZvJwuvm5z7QIHodYK1yZDuhbvmYK4Xv6bdJo3aM2u5/J6UFZmRXywIiKi8VT9Rrkc4tXV1X5mkkwOzj+Gwa1hUdNFBC9A8DONKNYziOZQDfdVeyUhrwqMu8gO2S97nZVaoj3VbDQGfA/QnJX0DMdxSEbQE6KVgSDy7o76sOPQaU5x9A+hVsdNf8lnxavYcw48PSGvxWhARuopU0JjyZtXqDzhAZNzrMYSvPilJshrdYce2bpIMAdE4+q/upYQZFWRQblFpF4FPxDvlqPTs2eIcVsm7DOjzJDyp1boTvTvZg2bcJOetuZ/1D381Wo3CN4vTjIjqOTSlcxllYYayUFTPsp5/agWPQ8srjbAPbhBVP/Wug1kJZKI6kyjCVm0nH/pTQ6hLA0Znf4ILiKM9xmywMHQoaA7CEWkUNCWlp97kpvykoswPxTD+CsAaApXqzIJbLfjmUr/8L/4xeViGtWjKR2C8rxV+94CRaHRIdO8qC1thOz4iRn/e834kxObsWIQdcFLsy00c5qdFthKShH4B578RcRA2G5OmPQvQZ1ykcolCfn+tH/HW15dqmJ+HIJy8oXeq8tDec+ZJUijwOnuB7LZ27VqnWbsRCDqvh11cFBrrqKTmsOU1TvrkyQGy3RmMDa+jK6hV6CweobMtIaHgOLECxTLFO8mtPWfJw7iQ34NHbxZgwuBH7ocggc29DNs+3mFTXw7kPw0Tpq4WFewVLCvPoNY19HJrUU0GfM8bHfAghp7GordSqq05NNDCupjXrJA7xTmSUMbdQMqTTiBDL0Ir3ZPpfOf/XCtg8o0q+5R+F2dAFA63EGcMSUuop9WCrzBPZ+hi8gbnhRSMQq7R1tq4AxjslsOKY5YXU1WF2LSJSUWZfCVQ2EZi3/DW7KkmnVNW8KYEDCieOD3va5mcTQ8NveQzOZyFSwDjQmrb4Xx7WuY2pZCHhMNSaeckmuK/iEnnUnI4QgPjwqb/Qi/UpjzkGp3/vv4yQO5HEx0KwdCEY5fA2TAFFnWI/c42Z3d2X8ybQnKnXnLTjerHZ7LMBrSjubgqKBOEdH7gyrP2W5Ms/WSzsQfjTAG2Hgn0yctMgcJ4DuaTeMcuDaEGDajd2dTfsIMWxF2/gOWLAIAIZlLgZFeGIRAXm1IndH0w8j74lMcx0HpSEtONLTXguzXDMSofmH2r4OgXb0DSM4mwKb6fJM7QzJPRR5DsIJd3kgMyD642mDq2+Lzag4K+nzQn8k66vM3vIE9KMnAgXAexDrycoz4Df8+ijoRIomqGl+Xqzx6920yHLolrY/cIbpvv2W7aczk/Aep5YcIH4+pBrrGvotbhxRW5/ZOiEorScQvA8aX4qRTGWJyWbnd0FJi7srEyLkMgSzIhcNjDdIm1ji/+/TVle3PMfYXhNhFs86p8XjnH9+FCqo80mCpzCNnyoU/1b3UDWQbt7LAvj36/WqRdFUQled6STzOrR8h/wEOmS5Z/Api1HFTssBuG3mcCI9i5G4T9S/4lhz67Perr0x7xXOLVecLRgtlo3CU+2b/xkAADhpPAjlyIdfzhasaYrOSAtlB9i/YX8N3gQdoaulNY6b68="><span class="lk-label">보호된 내용 (개인·영업정보) — 상단에서 비밀번호 입력 시 표시</span></div><h3>3-3. 쿠팡 마켓플레이스(Wing, 판매자배송)</h3><div class="locked" data-iv="JDa4AYjKBEILAGFB" data-ct="+SktHnC1fHP0sTYytlu9cCsznvpbYjmmffv5buprkf3VWEwUsOFU9BOSMuwaF5XT4hnPMcE5ym73SplIdhT3OmS0eTZUNfFyMaRBX+25dYE9R1d7caAeAfFemS+NNuDAP0l6hWY/L1dzBA5kgLxs3RKDdYaA/33cyoeV2ZTO4ikyEkLm98HbmklQjUdWwQRFbCNnR7iUcDo6AcmuozqgwaQDcSo7ajMdqdsQDD2W1+LzmExqgz5iasmtY8VSx8c2GVRpuGylJsnO9qV6Wq5jRGh7b0zkVnvzRoe3x7wfh0FmfsWtaMiI4oKuFwjWQ7LGxX4M07kex8SyY7/liE6FgMDDsIi3MiDuI0GsQ87BN5Ir9ISPE//nllBaIbvJw/xsR1Tjx5EvKhJITRTUunY/jIRgZXItjr9EiINSSVAemkvWnwHUrYM/sL0V1nTLIQeziSVMJAZX2uiJA5s6kIUChlh26+w5LCjMjlw/ysl1W7lRdApjEluAjBitp0S6RnrAwRZEOeVj6tPLpsAOi5xFMISKBiiof2F8nnBGNT2OmOY4MICrckJU/sXeGT0X6uUwJhWsUjJvwai/sv3lM0S/YpHgbpjAOh0GBXGBFR27O7t6Z4MsmKymNIQdVfBYp5IUFnMz0J6D6NTAkSA76KuNcK2xM/+u1XONBZT6HWK2UA2pGaOBmlBjzYeyAxh1K2GNg6Iqb8A3j0OILSnxog74t9AjvOvmrjAiN3T0fAt/k3FUILvAwWBT3npLrsYUGxkkUukL1Hp51OUkUTjSlPB+jiZFaf2ZFgXdOFr91/bMZuGrVX5bGeszJg5TfYCliJNokoeu67pseufh4exQ8wxGBtQqaNWarxKZRhL6VjbowoknEYaWHzhUfN/wWL8DB2QypCB49kr+P044dHvIb2XOT7GGRHK6Cg6lEMlZ2Ozr7COY6PGjn9W+fVLWBeVnIyIUQqn8vndTEkVXE8wVBRAUYYKif263ftLOMeTwENRU3tyXXGjahzxyXMat/NyH5p+XQq+WNN9mzNeahUtGyFnQ+8D8ZqtLPBRhICkhXGzigcTasnl8SOfvji5b8hNpU8U0Z5kEA4y5ZQH/UkPfT+huEbruHq8k4rwIXS4f2Py++k/8BnuKW1aQ3b9xrsBqD8tlWUFHw6ejJ2KSq8InjFql/XZEm1cGAnRv3rNivxTgHNDtx6w3jZFoczlU9eNl7ruZjrN95I8Bhc3FwweE+TH/wpk8CUBD8oald+2wLCcrcnKWX+O/Fn6PAbj4ITOcapE0Z5+3PoHt4psAOEDd7557JHYk2zlmMQ8bRogdUQm3atWQGZJA8oQR1/pwWYnUzLVL75lR5uUixMFYZ+SOaEKsPE4gAcBPTuc96wg/EAeNvoVcHYs5fIv/+U6bHSKts58aLMkGr+cjpc+ofkHL84bowizzukrA5TtG/KinYIu8iAY2S34nI21b"><span class="lk-label">보호된 내용 (개인·영업정보) — 상단에서 비밀번호 입력 시 표시</span></div><p><strong>풀필먼트 방식</strong>: 1단계 자가 물류(스마트스토어와 같은 재고·같은 포장), 2단계 3PL 공유 재고</p><p><strong>연동</strong>: Wing 주문 엑셀 / 쿠팡 Open API / OMS 주문 수집·송장 일괄. 스마트스토어와 같은 OMS에 묶어 재고 공유</p><div class="locked" data-iv="2pmxewRKueLs3TUT" data-ct="bh6/BEnM8CPkqS0y6GpzJZksIjIYhYlUhdboopx8w353RXbx6x4av5D5gEexE/P429rRbhSOAlrHL9op2D9aLbS5DDUpHXIYcb/P1ysH5dX4SK7XxSNOVZdPwA0dNuajqk4NtTh2muRnF+sQeHgzJ5LbKOb0b3tCxD7cJgnf9h3XyneQOUfRgGKthX3Gy1yCfX3cKuXbl7pAY2xzvttomX/TEFIRQgls0sWpEgaMDfBSG9Tbfg4HzOSzUimrm6bqHy9qgKNfDb6lqfVB/zuSicbGYcY4qPQRZ8vdfMCrFAZbOM2vDNXwpP7t"><span class="lk-label">보호된 내용 (개인·영업정보) — 상단에서 비밀번호 입력 시 표시</span></div><p><strong>적합도</strong>: 1단계 상 / 2단계 상</p><h3>3-4. 쿠팡 로켓그로스</h3><div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>프로모션가(현행 표기)</th>
+<th>정가(2차)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>극소형 입출고 / 배송</td>
+<td>600원~ / 1,350원~</td>
+<td>1,650원 / 2,200원</td>
+</tr>
+<tr>
+<td>소형 입출고 / 배송</td>
+<td>650원~ / 1,550원~</td>
+<td>1,750원 / 2,400원</td>
+</tr>
+<tr>
+<td>프로모션 기한</td>
+<td>2027-01-31까지(2차)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div><div class="locked" data-iv="ZL1755mUs0Sq0VAm" data-ct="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"><span class="lk-label">보호된 내용 (개인·영업정보) — 상단에서 비밀번호 입력 시 표시</span></div><h3>3-5. 오픈마켓 (11번가·G마켓·옥션)</h3><div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>11번가</th>
+<th>G마켓·옥션(ESM PLUS)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>입점</td>
+<td>사업자·통신판매업</td>
+<td>사업자·통신판매업(ESM 통합 계정)</td>
+</tr>
+<tr>
+<td>판매 수수료</td>
+<td>카테고리 7~13%(문구 미확인)</td>
+<td>최대 15%(문구 미확인)</td>
+</tr>
+<tr>
+<td>서버이용료</td>
+<td>전월 구매확정 500만 원 이상 시 월 77,000원</td>
+<td>전월 500만 원 이상 시 월 55,000원</td>
+</tr>
+<tr>
+<td>2026 변경</td>
+<td>무료 반품·교환 도입(2026-02, Q1)</td>
+<td>2026-09-02 개편: 판매자 직접 할인액 수수료 기준 공제, 외부 성과형 채널 주문당 2%. 신규 셀러 제로수수료 예고(시점 미확인)</td>
+</tr>
+<tr>
+<td>플랫폼 풀필먼트</td>
+<td>슈팅셀러(인천, 조건 미확인)</td>
+<td>스타배송(옛 스마일배송, 조건 미확인)</td>
+</tr>
+<tr>
+<td>연동</td>
+<td>셀러오피스 / OMS</td>
+<td>ESM PLUS / OMS</td>
+</tr>
+</tbody>
+</table></div><ul>
+<li>판단: 월 100건 미만이면 고정비는 0원이나, 채널마다 상품 등록·CS·정산 확인 시간이 늘어남 → 겸업 1인에게 부담. OMS로 상품·주문을 일괄 관리할 수 있을 때(2단계) 추가</li>
+<li>적합도: 1단계 하 / 2단계 중</li>
+</ul><h3>3-6. 자사몰 (카페24·아임웹)</h3><div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>카페24</th>
+<th>아임웹</th>
+<th>식스샵(참고)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>요금</td>
+<td>기본 무료(2차)</td>
+<td>Starter 16,000원 / Pro 24,000원 / Global 40,000원(월), 14일 체험</td>
+<td>무료(도메인 불가) / 21,800원</td>
+</tr>
+<tr>
+<td>PG</td>
+<td>카드 2.0~3.5%(2차), 카페24페이먼츠 가입비 무료</td>
+<td>요율 미확인</td>
+<td>미확인</td>
+</tr>
+<tr>
+<td>네이버페이</td>
+<td>연동 미확인</td>
+<td>Pro 이상</td>
+<td>—</td>
+</tr>
+<tr>
+<td>마켓 연동</td>
+<td>마켓플러스: 네이버·쿠팡·G마켓·11번가 동시 등록(PRO 마켓 수수료 1%)</td>
+<td>없음</td>
+<td>—</td>
+</tr>
+<tr>
+<td>풀필먼트</td>
+<td>자가 또는 3PL 연동형(파스토·품고 등 OMS 경유)</td>
+<td>자가 또는 3PL</td>
+<td>—</td>
+</tr>
+<tr>
+<td>해외</td>
+<td>카페24 글로벌몰</td>
+<td>Global 플랜</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div><div class="locked" data-iv="FWWdJiP/7iQWnbJv" data-ct="PQT+1y967UDImUVDMwyFUrn0Vkb3UxbzVLVJY2rZTU7hBOPc9znVpx/uYHun4JDmSrvKBCaRroxHucA9lLYZW6ImGxnx+l/yBAMPitDrUSrpVZwML/u9jGA0f4ASJq25nFoaHac3V8lUWrxcfBcwiBk5jhUEYsa3KEHJw+0fMZ6hAQJsQAB0BdxCmAMTf09kGO/UkG6Kqmy66LcKX9q9z7YFGh1uZ8I7tEbN3u9yf2Eb1B/oFdEkFZxqE8Gl97j4PIwPt8FMBvJadxERIOi2jVVt58uBa1lfpXBfwbXxT3MDEvkReE6tjmKTM/WCUyHZ/jweAw2roL99Qy/Rj2U5hq5/HFfQbYylue8ugj0WUFiPWKYLv2jldI7PpCa4hlTwvEYMNzMWapQjjGC5Ov4nxaCH7PQ0o4NZdW0ZFhvhie0JaOVpSq/BdWW8lnz40dpzlzhM9sb0H6TL0prWZXk="><span class="lk-label">보호된 내용 (개인·영업정보) — 상단에서 비밀번호 입력 시 표시</span></div><h3>3-7. 해외</h3><div class="locked" data-iv="d5WOOm/rVGMgb/L1" data-ct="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"><span class="lk-label">보호된 내용 (개인·영업정보) — 상단에서 비밀번호 입력 시 표시</span></div><p><strong>해외 공통 변수</strong></p><div class="locked" data-iv="ZenFcC+HzEwgOxzV" data-ct="G/G0b1SxKhPzsax1fB33bnUHv/CooNZVAjoxt2CM+pOxNPso/7961/QlD6cl78PJfJ5VLvNqwx+EefIyMQMWMtzEVL4kRseFsPIAIwgZiK/SIT310CmV47RNuYN+qMwB//Lo0ZU73wji7dxl6aHG1G047+RqEW1PLNW1xI/hPwjCG0W8QRQzvTt76Zti6C5QdwW+xj+YhtoN70pSv1L+Ah4FneowVLVf97xIYykRO2G+bRz6QhS/G/GcLCDHnCoItvxMUIAGGF5s+s7w6emsNJZCyQrFixoQJJNdJbmnaBlE7pE22VAvNbckysGIkDm/718iyMJMPMivrLMNTuV0ksQXAo/DcNOQa0WON1sYaxXIpKiszmyNKdCYsD1UFCNCksxlZC1zqgBKR6CQNkeoSdv6H/eX52uUJsv1IV3A511X0eHUf5/ssLQPwrSUi/1/07aY+v8JKXxZjLUfBkA/SUPCX02ewSfH+1QtOhEeEMgkccjzyz0T/Gr4GL4vFAO6RG6hNpiujbSYY7J9cK8B3M3tbEafNyhIp2jPSUzmQ0HTAPrKc9NpH8MIxDUMO4Z2gHdTft7X9vgtjPMOWpjezvSgrUHjxDmQAaQvL1kz9fE9XzlNzbf2FJTJBNLJ2GagzjdKOA/8Z7BlU5jWwuprxctosrsaTlCU2VvKgNirFhMUnxYE2ImvDWgl2F18ktfW116y7yCL7M06soNR3O+/EIVdRJxIhNUQjT28svba/o9Qg3Yo4/CS/3DplMqvIIStlYsYVBrPrESyL3NLUOCZ2suzb0drdji+02l51PFpThLttZT6n7SM/QOS8IzJLKFd+WKzX8+d2hcAy1FW0LMZpSISU26nfEI7gHedUBxMrn5ZzXL0EIR7p0Q/EMLmKN98I09N6TPH/cd/+uIOtqr6ZkkThBT4DAdxjfYciGXTNxmiOw48WMI7HR2Bkst1MwjpjjA+h+OsRrFStnqmPIk/J56X7iwZEfjmpEmKOkbXhhR8RtnSD3d7v6PlxBuchAqpm9Bs9n0KZFqcMDRjmdwy4IJmLezrxogx9bHnVfkTbJE7DSy5+Lfb4HHuDb5aA2M7mhLkiCLHISzh746voK8ER0aEBe/MiEe4jJQ/1HbJTL7/rLw+G4FWTdpi7F8lAwDO0T8Zfp5dtfdxy+cHYRhG4EaK6BZMwbqqbE2XFI45TijLDaCc7oB4w45mb6tZOmWH4SECN+prnv6r"><span class="lk-label">보호된 내용 (개인·영업정보) — 상단에서 비밀번호 입력 시 표시</span></div><ul>
+<li>판단: 2단계 해외 1순위 = 큐텐재팬(수수료 약 12%, K-덕질 수요, 국내 발송). Etsy는 A 다꾸 문구(자체 디자인) 시험용. 아마존·쇼피파이는 3단계 이후</li>
+</ul><hr /></div><div class="topic" id="f0-s5"><h3 class="tt">4. 품목별 주의</h3><h3>4-1. 저가품 배송비 정책</h3><div class="locked" data-iv="GjVGM/OiyqX81ohV" data-ct="bJbvonidIZAURbfrrvkrCTUhUJL6b/pu6va2X80UtKItWijT4dRNcHXlFDgnGP3PfuuA0Cahpn9Ege+TgEh4fIWUxh/yBEuikWjM1hhCfEipMmDJfxxJJl+TYbePNfVAoFAHtFuazdT74xS9FVzNVyfCxZHk0ZV6DBmrjHYAPohkIllI8D3mTES8vagZms9gWcdzz90HlKhOwIhKrE9e3OmRBOat7TqJL9zXekFDaMvpkpzfoLWnKzcmTKLF6qhGYKvCWCZVPzWP7I4lWBGGrT1x6zOccysG5wy0FzdkFdqvt5PwJihriYlpHp0oR1VHQxlpvDzpxLOCHbMoP3mzYtYo4AHIAxTloiU5Kijz2EOAl8T28s1t8VV8J8SOWG6EOUGLj0Av8Tcks9xiK8+gP9SGrzm3+1/U9P8YEzYaK8z4MsrECEp7dvB6yq+ctupVgVEHTymwSdwZ381NC5kbqTRh7ossWIjeTwdUZz3GNeiGv9vXswl5lI8/vR+80ofpqAAye08jX7+JQY1Ko5LUzi11Lh+SCyhVugINtdj9UWBy6MILM9mJV3tAZqCA2M7Uyr2bHnZhvUEb3/FOe9KhT15xv8EUOyDzh76UaSdridASAPMYYTqb1DU9/x2ddbBUcwwrC7MXrEyKWWYEe4mT4KKpU4dAhKJSAfzLHzelyyADuLxepsPLu58WWFXlYCHS60SHIUfeOWsNHZhgEa8qGOnn2d92KZtYrhmU1y0nDR6nw1JeLHgbFFg+0uZNr/dDq9G3IFRLv8/AMblYnQyfwcSPx/jwfehrf+psQdrvZ/G8PtMJuSASdojnutQ7n6sSKK9MWW/TxxRiCXLsj2OHk9n3rIZJpH4KMXYIGfXLUn/15S5u2lBUfudahwEXEvHivgQSK0duvZcjdw8PM9iS8iSl+fAEBSMviKSE/YZMU+W9YuVYHOuGW1MwZu0lRdpdWmMCendbRG0MROAflshnfYn6pWpjwliykWB4lEWyvuLEwSHGfkWFXZ51jpTZ5N+50GPl/hCQ70N3xUUMg28bTj9PIRG7kBip8LW8PKvujezpbsEeEH/PdYvPFH/5h/A71Bjdx5NVBSnuyUo0rNjF0fgBzEI2r/+cSDX8vtvICN6HNKUTHzag0NUk8uYm1zglVLXqKSRfnISK2vSwjzIT1nFEQU6lG75PaCZuALVz//mBHnaL4fm5hahSpl+EuJCEdaoeyXnkayAQiCnesdih6BNmEKcxdie0N+uJVvLu1rKMGuN8u/b504aNy9LACQLvY5J8PPup0r5L42INAC/ulCdGM/+vM2c6vkQ3UkKe+udMQaNVM5yFtGzdx/GJyt2QrdtNII8F8hXB0ni7ravrd5Zeu+rGheMRHz2wF+lIvnAxFd9kpW9f8R5yOrhcFkpVPT9ERUUF4PRCzAcNHW4LdNt04F7q0q0iLK4NVzoMEoWlHUnWIq0/7P5DVZPWUQtPHn7dL6NgZ2DYbe9mbriAXmSxD7hntfMeSmzwe0qB8b7nTAOLrcn4WLShKl2K8rE64EpjUj26fhwJR5sPzB+g+5H4je2dQzyvSmGe8G4PQWkIIB+6iT5YLe/ODLplJNlgT/tvqB0dWWDgu7n6EySNm4Z1h02EeIozk9ElX5Lws3/xncM9Mz8MrLY74B8gMswHgqItfututs3Fwgi4/fIkUchGHmhKbVawwcEwGw+ygdM="><span class="lk-label">보호된 내용 (개인·영업정보) — 상단에서 비밀번호 입력 시 표시</span></div><h3>4-2. 원산지 표시</h3><div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>근거</td>
+<td>대외무역법·대외무역관리규정 제77조(통신판매 원산지 표시)</td>
+</tr>
+<tr>
+<td>현품</td>
+<td>최소 포장에 인쇄·라벨, 쉽게 지워지지 않게. 탑로더 HS 표시 대상 여부는 관세청 질의 권장</td>
+</tr>
+<tr>
+<td>판매 페이지</td>
+<td>상품명 또는 가격 옆 '원산지: 중국'. 2026 개정안(제품명·가격 옆, 같거나 큰 글자, 같은 색) 행정예고 2026-06-15~07-06, 시행일 미확인 → 개정안 기준으로 미리 작성</td>
+</tr>
+<tr>
+<td>제재</td>
+<td>허위·오인·미표시 과징금 최대 3억 원, 공표 가능</td>
+</tr>
+<tr>
+<td>2단계</td>
+<td>국내 인쇄 스티커 = 한국산, 중국 탑로더 동봉 세트 = 구성품별 원산지 표기</td>
+</tr>
+</tbody>
+</table></div><h3>4-3. 지재권 (무지 상품)</h3><div class="locked" data-iv="HzcSOZjeK2hTQhJR" data-ct="8El3qWkTKzArI3xqJsasZP3KKfCH6+SVdkUsjGdQxdn0jeGYI9Hth+QxuODllCi1eVkQVxXRYnNY0QAhV2TdrixhzYeEaZD9GKIdzv39xXKE7c7FJbg9nghDuSRBkv2iqa0VAqgzq0YiO5dTfrlIlONr/cXJ54rJsDggf3EDjhIFAclxbzOy3Pk/7tGd/gzyghgN5XhKqM6Jkr0XxtcUZIUTyPKMlGmLlAsQWTDtyURhx8ppXzaKx19J6wyp3FfpYReVcdhgXlHJdTvX1CAPzDLdZtGd3vfWsyI3dCrsbgEpKjdPn2WdeNuM0ifBMD4xT5fb6FmUzWrocZJjrngvdgrrvepxW6LzOb/RdhcKVJdXdvsjBvBPmi/0B2IyG4S8YPmNHkqwmgMeCbMaNAoI5FqAO5gTVQd3AAg0ruv6SriGSSJtkGPoKpek3ZW0rewUsTvSTbO38aybOintjiOLPggsXubiRJaL4Cdi9lAmaoA+1wymuSxWWKNPWKh6scAka05q8qXiB6+LR8lDBQQJspeJxBfNjr6CGmhIg6mxY6M/B71/qPxzyh5HipT5tn1yG4Xu47cHAk5s08VTGKJkJElsgsc3Hy/POTIa66z+sYQHzHBiA1N7snx9AtdnmTC2OPEjQ1+MrWHMfwFLmePSXVTRS43kTpmOYG6CoFoI71Yta/FxbQlI92J8y1CAG8i+unaN/i4xZdXD8R3n+pTk5uwzUNOOo7bmFbTIrCAQUQDzo1jdxmKIWSthejuk4xkhgDy2K5MqLtVwkqj3Kr/V7y4+lQkmavZHdY47d2HKCbrgFcarJWhykYanaQRKbpltnh7Q5+fZBvPKhUx70nOwKI5Uaj6rY/8zT/e1DtbQShjKtzoB5hhhg6C5eacH+5u22BA0oL+9T27SxDskBaLynZdm4JkmJ4sM+EEuNcKfe34BhJCRabQnt//P6nX9x5zGMgnHu2YLBt+j5wkqfrkQrUku5wT2FAUIyojIBJRSdSeAoTRCwm80J/+MpRHqGYUYzgsHSbV8KgQdeefYNVdSGy8s2V/4eQt+XqxUPIe3Oqhc4Cg4qL7PN+tD+yn8WUVirSOmYGXXpYmcWFViM1XCiHnpDRP/kWNelk0DmYwCASCb506wKi2iIQXABZ1Yf2AxQXbLZu6Cx4KjxozpFc6b1EHvkImlHPD0x2aZe52EasqvD2gDW7Q="><span class="lk-label">보호된 내용 (개인·영업정보) — 상단에서 비밀번호 입력 시 표시</span></div><h3>4-4. KC·어린이제품</h3><ul>
+<li>어린이제품 = 만 13세 이하 사용·대상 물품. 학용품은 안전확인 대상(2차 자료 일치) → 미인증 판매·중개·구매대행 금지</li>
+<li>성인 덕질 굿즈 근거: 상세 '14세 이상 사용·수집 보관용' 명시, 캐릭터·초등생 대상 광고 금지</li>
+<li>2단계 A 다꾸 문구(스티커·마스킹테이프)는 학용품 판정 위험 → 디자인 전 국가기술표준원 생활어린이제품안전과(043-870-5457) 질의 회신 확보</li>
+</ul><hr /></div><div class="topic" id="f0-s6"><h3 class="tt">5. 연동 구조·OMS</h3><h3>5-1. 단계별 연동 구조</h3><div class="locked" data-iv="gVHC96tYLN2WUkud" data-ct="F9Xy6dQbU+GzPCtR5TBE/xFa/4tmixB+R7YRvl0siTtf7XCiOBrIT7RxRn5C5nyjj2AuFEJQSb30WASQR4fJNKrCsyV2nk8ZwDigVh8qrkFoMS1eEtLRwB1KYnwZ24Iz7z3ZOKwSrNJM+9cF88F1sGofM/gK7VpZM2f+k4haOk0I8B8Zq4p3GFdLMihMmsyyWd3CRNX2NPSjn0UriBz0Ab9+0GQLAQZSZhBvLAntQEwEvSr7NU9JJQRdtmU8iTAxZTRDU26MrbdClnydhi1hjZI0KD6XeHhR0qa2d1iqOtcYOOZ+RS91LK5W0zvuT9M+Yhj1YFe0pRMc37bU1a3XUjDj2ymGpZ5CGzc3J0WfVD6IFAT4wXsw3xiM1VxtfwRSLgOAtZArpWQ/6ge5saSTZXKohW/wE+Ouf4mqJHhN8Hq7PHw+8FyIaIIPTfl7AuzJdiUb7pzk6awU8i3db/X0+i1k2xB+0NEfhmjoWEdqYCL6cO5l7+nLvzXfgi3E2dadvq/wj/QHCsY3vaGCUuz0iyXDeA8uKJL3k+VP+GBjrju2xfpMkUDGq0o2R6uq8K5SEYH+5FMqSR/MvRhQC0CZqzV52JHioed5YbJQnYExIty9zgchid0DPhjdFD+jBVD2Can+pO6Z3qcQHeje3IAbOnye0Yxs4hVC9Xg3M9tX1NxUvIdiyQtpIgUi5hN2IEl1UotuR2g2lm5x+EwbTTFj20gc43i8LJv7iP+MK213QAyhHr+2hZ3yoYbEi7Tbt3R1c39glb6O84BBMPkN39Jz+qlnMgb0bVRxpVvSytqwXiIIc6mZKyd/Sm458v9KTmvtVGH67PUxIJEP/TqAviQaKheCbrjOagVSDDNxM1pd0nICETXplr4XYs9hWXiVxBxFd6rT85R1orCJkDvlWN2IKNCf1FttsH8Lx2x2wc631IJifkxU3qW8fvjSkyP4pxZbEJI0gxBlDe93TSIBhcHzsNEnWxjmQlIxJXPfPmDJSMSrVl22CYVFRmRw7aQFepRfCwP/Gtp4QgseV8fUcgDSXc8osgwJXmQc7FoH1CXrsT8SkgweXfT8+r3XKiCE7If3b4FhMZQrC52wpSdnmVFdx92rMPj2LKzCyy8pOhXM53ZZbmEED48K9END0o+15UbqMPzaF43bJYoUqvpqL2Vux5FhROedRgm91wkxCuxjPd036EKAYhMyeWHT1U8JEYSsmVM0G4824LhswD0XFIZiC9TgzTJ4u9qNl+tkncsvYS/xlOIzg1eO2iVq0Cst18y/QsDHRIKOXIm4xZLC6fcZuEKpyvTsMPk2LW3SN1eQMQW7mfIr6FB/TxK+4SUV4FHrQ7l3szqevAm6QWhr7Vxaqqzw16X9QeXQPzQVWbQBI+iIWhaROZpuW/Shdb/+GiGuXqFO3D0FHXeuBP04L66fGzZnrtWrEcASjkHkudayLvYpxsDpqHvFKDEN9D7jScMRW7pobh2PLfDeX2OT72geUZLGLdZfcfGfCh2dCWDvhfjUu7N90t6bb9cwj5MfEg230pqqhcvaVqeQhOLIMM2lKhvQnG/wuXz6ZEyQaSKME6+66VFNiytCS/E0kXGID0FmZudK1hZ7ZADCFrsKLdsz7GsFZgQkUpGMFmC3f4IxRD6Q"><span class="lk-label">보호된 내용 (개인·영업정보) — 상단에서 비밀번호 입력 시 표시</span></div><h3>5-2. OMS 비교</h3><div class="tw"><table>
+<thead>
+<tr>
+<th>도구</th>
+<th>무료·최저</th>
+<th>유료</th>
+<th>무료 한도</th>
+<th>송장</th>
+<th>적합</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>플레이오토</td>
+<td>ZERO 0원</td>
+<td>SLIM 1만 원~</td>
+<td>월 100건·쇼핑몰 2개</td>
+<td>요금제별</td>
+<td>1단계 1순위(2차)</td>
+</tr>
+<tr>
+<td>샵링커</td>
+<td>프리 0원</td>
+<td>비기너 1만 원(ID 4개·150건)</td>
+<td>월 100건·ID 2개</td>
+<td>택배 연동 월 5만 원 별도</td>
+<td>1단계(송장 수기 감수)</td>
+</tr>
+<tr>
+<td>사방넷 미니</td>
+<td>스타터1 0원</td>
+<td>3,000원 / 9,000원</td>
+<td>미확인</td>
+<td>미확인</td>
+<td>1~2단계</td>
+</tr>
+<tr>
+<td>사방넷(일반)</td>
+<td>—</td>
+<td>15만 원 + 가입비 10만 원</td>
+<td>—</td>
+<td>포함</td>
+<td>월 1,000건 이상</td>
+</tr>
+<tr>
+<td>이지어드민</td>
+<td>—</td>
+<td>20만 원 + 가입비 10만 원~</td>
+<td>—</td>
+<td>포함</td>
+<td>월 1,000건 이상</td>
+</tr>
+<tr>
+<td>셀러허브</td>
+<td>무료~</td>
+<td>~22,000원</td>
+<td>미확인</td>
+<td>미확인</td>
+<td>네이버 위주</td>
+</tr>
+<tr>
+<td>카페24 마켓플러스</td>
+<td>카페24 무료</td>
+<td>PRO 마켓 수수료 1%</td>
+<td>—</td>
+<td>택배사 연동</td>
+<td>2단계 자사몰 운영 시</td>
+</tr>
+<tr>
+<td>3PL 자체 OMS</td>
+<td>3PL 이용 시 포함</td>
+<td>—</td>
+<td>—</td>
+<td>자동</td>
+<td>2단계 3PL 전환 시</td>
+</tr>
+</tbody>
+</table></div><div class="locked" data-iv="VtEvvMEG8Q4ZB+Ab" data-ct="DJiftmruGAkYFuEw0JPSYM2EhdlEpA36GyZNWFBq558FbsVVywvR1CuyTS9qbtpycp0ZdOC1mLaSw055eEGs60456yAyMfzkLNWB7zKYFlfxTFt5TGc0aF+FI+tzXxL6MXuKJRZFT6kJpYBBE8XCv5TziGOG0XtezgM/+aR9wOeHpErGNW/KofE8pK8K17pkiyC7PC5kgg82Cb3AQff7zm9QbSOAGrTVnI6WPoW2a5R/ZVyTzK2UFry8lh6WhV9gD+mKiH+UgTYRWPPZvaKIiwCr81wnqYt79L2YoafFvqgsZ5q9TZWFiXbR"><span class="lk-label">보호된 내용 (개인·영업정보) — 상단에서 비밀번호 입력 시 표시</span></div><hr /></div><div class="topic" id="f0-s7"><h3 class="tt">6. 건당 손익 비교</h3><div class="locked" data-iv="ThCKoFeDQ3fS40jt" data-ct="bg40jzJAiwxr4a6oUyFX5xrhjOpP5W1aa59dZST5646UXkhKZGC4QtleZYam2pgmfVMCYk9ubcUEJTMm1SCAlRkXcWq7ywEJEh0qYL3CpKr9UeiMz0HCZ9QOXjQ4NdLLsXxzG0e/WH+GAcqMXRfc/Am9R7xDIp1ApwFAdnbeMzMQgOhvmbcxIvzdg+rhHXPokQfzdenpxlVzr7q4fYY38mH9kP4UKOSiyd95ckkUDfqmarZ+q5JVQl4zBdeVeMtRIJno5FUyCyxjw/HiR/9IQ7+HsAOxJIcNjHwRRZH9JLBFwlGN2rLlLEc4A3QrVUTN/A98ixgunyjEBMM6ZJO62ZT4BoxcxX5r6XetuV3cLIowDxDsSQDiH6CWgVl4SEgIA+y/JFPO7A/J8MRPC/9ZhUo7VU1o7HtxT/padu7EjHHxk0nSnMwj1zZ8AzEiNifH/ntsOXYB7fKrksoo0JmSId82ZhQDbn2gd5rkuStPDxZLtNQ5pFSfQlLUb3c7Qd4VrtXXX+uSWlzh+VeA0rGsfDABp9vM9TbSsL1wzMkapyTcwCR017rIITCp91USmsvDgN7PiDFVdf0UtBSCCUGJyXYzNjUNBE4Ue3+xKOHXAlVw5RxOPC3/smETNgf7j/mHqxh1Mhs5iUScXIaE375Tabt6iy7bKKdnPnmnQmHlnRzkHCh12V3mwyQdv6joE35u2tO/9B9D8H65GRI8BWXUjAEWF2CcEoO7cpjREkZlcSzucdi9GtCkebCYpPKN5Vt043/LGKBwQKNmoXkcGNnJZ0JUj1XItlfg76cHkTJ/hzpa6aJ2kYB/d6uc2WxmTQvLFRwf9ThINW7FWcTEfQPrCKHYTmPL33KZ3lM7OVChXlo+dlx6F99a7lBL4UXay2y7mdU1q4uHrbiXRcueFD7RkYHl5d/W4hSZs4eb72Y2nNQJN7smeaUUzI/mWYbSPpABDOPJfQ+T5+BsFR84cEH16iFC5Un8mo25Znwm56h5SdmoUGIogmxsV6l1NtpFAUvQuLIHQx7VvI9zPaaJgvhOxyO3KCT3Q9dtGzQtneEvr+ka4b3R5SBod1bEvKJzFljeAhtR+F3zGvnw/c95/ZtDkqShzvRIUbDJtKR3JZFMyyL9NeZfbq7Wa060wczqdGdUFuLLnLTFwByTywIJIImO+ISRL8fA3OBKnCq78AxujqaivphkQ4R3RufShrRp6w27MPuWsneVCwDVBqfyFEGnFbKu5MXdBir7LXSUh+FlBc+bd8s6xQaBCOANbkh/EXJ+otVkciM5Y7EoolgzOD2CCnC2sh6bC636DAzMYiBQBWRYt2Pdp9/spZNS8OD4IZnzEjrb4/KFADyKZKkeJ1t0AVeaZMgPR7vq3kvZRoukFW+7qhdbVkM2Ks13EPjJMHAqnGYjx62WRv0XaAbm/P7Ug5g1raf7UK4S0LWn7J+rA7GvK7TECHjSiKGc4LqvQ73eHCrRZE/q+5xG1ceODtyBmarWBXqedx0nMIJ0YUlNfiVEJOUCrQUhtY92QEnuB/50KFAiZdryy2kPxnpaBHHUYD7G0lIY4cRyhr1igD6EHEep1mUFhLk5ER7yYjUe4Xx/MYTPNpungBxB+7As6qaQ5PnHiKc3bbqrbM0oM1nDQSJ5ipLDPA6pbdk3jbH2DP3l1rjZPn1c5DTJ705SU2pD5ovG3F1ek8p0l5tc2z35ipIg17fIbxZNg96J3spVa0BbLYCfWT+7oSQ9IhoEkDRtgNll9RxF2BHJpGkKDr6KCgjZ5zuu1S7GaQHqEzAxiPuVWrWieU9aa7FCqPwEM3Nm9Y9R4z9MfjAEgYgUrLZP7C4K44Kl3lI3EN4KVUNqxEPRn9TG4HuHCdJMJ3b4vE4jD74VRHncXQfMrJGj+IjS+4e5U0O3REtyKzZ+QmsHUUboVkvZZgUowQkUL8oFbEte7a1defrfb6fV89amEJAv3ykPK3VB2haVm98OIUZ+CM7nud66JlS6nxc7St0YbcOcnWPZBclJRYsogZAUqtIpwx6+EM1wbfQ8dJOwmZ3Adq3vXvwgvZu1tROIm5pjpK0pPwvqp5zZbZC5ksrcjBZAeCsaiJib/SxOdaKWxF868/E0OUrXhkcleF2DufdA7R7tRfrQ+6q/InPKU4ij3x/6JUWt9rTfcJDQQgGp3Zx4YcbfOXoODqDCWbCVhao30fksBhU6iqmZYWQqoQUdL9A799zyufD9af6bVN1njjRh3YGOSMiKDgaqCiiXe6Kgbw0eiTc1AFh2oLyM8/tGyWh6lbEZ7JrxFDhI3z3N4UrAPSgmWEXq5kotPCH9JrDZ2VQuVbsYxEYAokt3qUM9o5OzaPDqKYUBn3y8Agk6gSDnMtvY8lQi0Ra5SAPGvr/skDxsq/dUXTHGubrMXMRLnjEwRbHFGvP6FWgFcKvpkoR5wHYM9AFHukv6EYQa3F2e8BZtNpR6Z7yB6PV9j3x/UyG6//yEyXemjNVkVesgIN9khmByQrmqo3/OJzps7/g3n16HBItE6sz5kujeBmNZ7feCBhNDPp47U0GS/b7tywKzjkBXsnE4x9J5Vnp87RLt9ajOFusIve65MZHgWk6os/oexCn32Wf1tbksRtiAqX1DQH8vWfIjTnJmueLKJEl5pGlOdHDBDXPQAffowPlrymUEqM+cQxR+mb3D+MJFI5LlzFLnoFm4458EHdEdtoCf/SJxFNslnOzO9qFo/SAWYTbZ4mdfA6d2nmpYaRekUVXcg1nvZAgkecDYMFC/dBm4NZphPJbytfniiAfu1eA5e0lbezGkmKurwokJqE2EAczcReWXlA3dQ9xHlZU1aLb8m98Wl3ctn+VMvRpyXofbDoEtVh2TicvF+9SvlGiMd6GMwuAmyESjCo/DTcoIWJsKDp49ljz7MsbDbszY40pjAHf1CFR33vFzmn76pd6Bs92aJAAJW6tfpHxg0bBf8fC0W9kX4F4SjIOJUnIAHcVttiSaFyJS2WFFVv0qrBmHgkw34gqHDmoDb57NctuIossA60hw61CU0lSvi3ryfkKx1o9WtPNwJwShHuuUOHCj0s5+rLg/Tj0f+KSgv12tkqBbNbivon+bckgbatWa88E8aYqaktps2vW/h8ixGoeDy1uA6GxsE4pzTX2ixwVxb3yGE+dizjishuqst3/2hXxNlFv3sSRQxV+T5vuVvafF/A8EZ3/ro02butlPQ0LKT/jWs2+lVMG4Dua7F38ihoAlh7ePtMT3DjyXe9CX9WFfrvNREs0Za3Dyxw46woSbQyPr7bm3UTvjjMJeVZUfJ+5CBng0DBN1v0Sa4qYfDISjQU/sV4TQaBLKLY1aIQ3TMfgao9ascF4qV+gC+UuNdEHhAlB6DIR2/QQLFOIa90Pf28FIEHFxc9nZuiG2BIDb/TN+SblgW/nHMVM056cvDzS644TAvFN2lTGGEuH6bvufNOiXyG2/UPbyJhQaD+rFooviUbHmqY2JpyYiDviibNpdcsNhoYbYTfnfBdLgUFAFkAIIGGenrdZNN/+o0zgw97LK/XAeLlJCapac/vrwKwKWKUF0xtkbrAMJ9GqOLflqsHgqk+f9QasK1m+dHNxhpmKRqmjO3OjXvnjS3DbdSCaQ4f0y5HI4hBiUwzwxP5fnCCOuQJIgUWSdfLu506kzqoBxVHYpSjlKopBsqnR2T3gZjH7bki+Hm6K+F22mRlWr2OxUd2xH6GYqJYO/tj4M4L/3x+VnnaSNDhnF6rRVZ+KrFXLJemwJduiYtfqcEiLBtNxYcnRBCbVwon+fFdsatsKtPzxYyE0t1yYVea7iZhTx0Yw+RIUVG5uqj9EdTZoYrtg4HvDpZir+R5AmuBpfarllpDO8u7S6YFZZUfBnAmIsATtnPzlzu/vNumBMo94VdE9e9NioHfy1N/U413+2dD6iQZu1MZS46IRCmogFO61Qrjq56riZuCAlnCKxxpN4/66UYXI9ahlB+lNaeR6hU0qymSNvvzd4cNkhF6lG8kbQRAWIYPqFEUWt+/PiidoC6GuOMaR9pSF8SR3FDgnU/AoEuQVZmNxEn0B6bn00PlazJDyZpm6ntz697kcHVl9PY3k26qkRU6JuO5g/hLOeJtvsRXz9q1LoF6FQtiIGzXF2wGEFyhCMRq+52gjDQOrGkOJM1jKECPHRsYWQIZ0NJeaXvniOKmhqV5zR9iiJ4BsG6oN75hk1cOemD7QSagM0cjtWr1foMwDK4cqi2jBbPqIbE+VD7mCRuFoc2axhAm0xTgTdk7W/kDwA5UdfOc6p4JrNU/wj4Dw6NX+ag7bBGbC2qsQhmXSAjFvWq7hG05xMROx2ZGiZ0l7m99BFUVZ3Mg=="><span class="lk-label">보호된 내용 (개인·영업정보) — 상단에서 비밀번호 입력 시 표시</span></div></div><div class="topic" id="f0-s8"><h3 class="tt">7. 단계별 추천 채널 조합</h3><h3>7-1. 1단계 (중국 사입 소량, 월 100건 미만)</h3><div class="locked" data-iv="opA1Uda0NkrFA6k6" data-ct="5wZSOP6XoJMU70Bbt4vWJ0m4WtgueWmcH9w1YCWJGACLJKpbkCB8lF1qWTnLBPUrx6Q1vNyXs+CPkE8DhHsPOpgoqKDNPHe8wb5bHF6QPNnkTwa6YoShKeD0tkMHVzpkq5lu1qO6ZYBxIl6x8I2+Z7mRPgPAgeII3InAUp0mG1GGtgu05Ln4QoN6qhxb4soWK3G7b1SNWCGv/DP+NIdoyjQ2Y0Lz0m1dOLBEFgpYrALi+i4z4CKJWT1GRn1taX+5l8LnEaaZn6iNKIhXJ1rgxjZTCsd494atj4TLMV8wh+oDZjD1pFJxKDBU0AvLz+ksRkqbGbOVpyqfq6v9Bqb6HaDP1nChHaayqR3q+3e0bMbeIfUtoxLdHRVvBbmx7vQPQPuNaVgtfHkXwBXkV8ima9Diefpnk1nuIUVTuHu+NYmI6DZqthUvUdoMZCmrcd26PbtStUfY+y72gneZhp6aFRSgi2y6/+8DK5M320Zw+FnzWjZ81/LSYzTCTPhgmRg9ggMCCIrBOreOqhHRzp8h1dbLfeJQs5aY2eKiK3XRqpRPaHX9+WGcVdpBVn3iVuXu57ox8ueQ4TGWLwtwUNucNHazEUV0abl8/blOcpYHMD6mcqe7xBgp2vYyEP4EbwMk4gq2jHqGai++J92v8TxTN3AgHOfxLt8nrnZTaRTYy0cU3KguEbRMRrOOr6R51L1xW44u0Vg50qGhMuhCpNFd69M4ZFCPF+YlxUCTXtTnGqP4B20YMgqOu0JFb1Yolpr8iuDK5OZrCLVmuYhOMjyiE2TzV0YGE+Za+YVoAIZUm50Ss1bImAw1iv/cA7IR8q4ejRbGdAxvv8i/qpcXj+kOZerdegbJpRSwEqFNgd4mlzrnouVuFM0Lh+ISasmcpA9lB1P+3yIOxe5jBqdp8ie4+71fmQTLA0I1WTjSFBPLI0j1peIw5tbo5lM4G6fRUcuDZ7zgRN3oSMaxXACwdG/XaeawZWyGFNFKfVBnpfeLDiazVVselO5WhjXSlvlC2Ip2PO1NUEDFmogFJMV8vNjdmsCuGKMOXNsbGqTdrxvoSSn9xE0AsNm8aJndBYDXibqbJliOYFdDGoSI+ELugsTbf16YqBK7sYGRaFLBYG4za+yBCHdV51CdL9hwrD51CKgVTLBR3DKHk5XRH5QAOingsgh34LfMsGoU22GjsXTopUUL1B16m83AyPTA/y7eMtZ1zwUIOxfKa3ybLBKflFb4v4ihn/3kLf9+YzAJCv6DIlPDOxDg9fn5W+XWDZndU8uUa/Sym3O9WNnHNRMFCbo993R1REMAflXasq5csbOlPFqlvJX92V8yLW5AeHGLoGV2yc9VyN5rxVkAfMhfndXBko8YHVjCIGx+WbqLrMvWDJG+6B5CEffZ8IL0TbEHbFWxkOWsIDKTtZ+MZMVjZ/Z99VRhFDCnzlibEj6J0VXyGUpijSVQHrs17AqDlEjitO+UZMXm7PPVzoynjiD/nmPaR2T7TdAb+F5CqrBKiCM3Puh9Frq5yF6nBJyz4BCJfYIprnhUg4oevYbHI835/HL1Hj35hIzQnH11JiHORPuHqCFRj9+Nmenl1Sizr/k21sqfewa8dMqo7w=="><span class="lk-label">보호된 내용 (개인·영업정보) — 상단에서 비밀번호 입력 시 표시</span></div><p><strong>1단계 실행 순서</strong></p><div class="locked" data-iv="MrrmLzrJk/RZK5Uk" data-ct="G5/9BObvMkK+eObuq67i2z3mKR1dshg8/e2+Q7x5G+zhQMHAQ6RCF+/PMMtepzBpGLK74ygf+auqfcqWGjBKeHavKNpqQ7PsiXqFQPfEIvZtu8JLs22e3dJgVyynyYLn5F+DxGL6/Moj9U5X9E0fD3wfivQO2OjpKaxEZfI8OGaxZwHq+Bq3hMVSKro0P9Ps9sYPEorxXTGbvY4TNk3a1/9smlhxp4K485921jPE4qavsuQp9GRZ0F1Tk5eiQLuvOnlAJ6XRlR47nO7H6XeIOXzOaAPwV+E0m+v2JSbcn+LtnNdo8DwRljHxBBPn/EewsuW7cdfiZ2AUt3TlZLhqxmt9aN6fHQhWq1Wjh/qJPLizM2DmkBoV8qILfn86g/HC5W5mEes167zmMRxOPk9h2Xr1v1y6eZW/rMb0mN+ajoMlWCmqkpoVYIWLA/jIZsMAn2XhJ46ibe0G555ihHdW9J4bxkn3wA8ZdfYwtdhQaCaMy2GpBTc5bAWW/4m3O+WxV9BfFJbRJErZbaHMD89N+Fak2NTukBdgFHFtk8kRrcUAcUJF2zk75PXxa90aUStPG8+SdtFEO0lyqD2twHtUdP7Okiryqp8nusme8TJoyacW4a6JUemWLf5MnnLDLH4sQomouM23151huy+a64iuqsHTJIcho2Nf+mrIZ5fiAIzqAqCnaogneh7jqwHcPRXJ89FjH1Tx4oGXlnqRDDSGvTEPgc3FbenuYRP/lzfuHh0wc/qujT4fclBTPOrh4K9nXZUr2jeFOjECaDjUTzqQk2X0U2uoYnKkhAVYXb1xQXqNkUCV2g0eTMPmR9Y5MXlRkWlluv/j+cmbPKOl2QPq/TT8CIOGIKZgEsrXhUcbsXExqX5Yqe1dmo8ha6DJNQSURfO6pVL8hfW0jvyhpNsQaUlPihSOHhNGtofu5SbP5PIsJkyW3WEYKtobp0aqix3DqY0lZv7yCZieWPJeabxL95hagK9KhHAhfoIP4DtsNkTVmsk8iHp3+VmUyWC1XralwEhGRB1Y+4W8h++zi4L7QmALaji7A+0h+1pFKNN9yZ5/A2U6YRLweUto9brNs8tC2ksRQPeY9lClr1/OsQkJxqcLkrvGmlm3UocwcSN7etMPnz3IYjO7D8SRgJ6tLDflJyRGboPwxTK5o02YRvp5BsK1EcyWfX5Ul2ralZlW0qAmfY0Zu9aJtppfyMkGTtcnNLx2VfaCyw4VHvLEaX15gyzOmYMa5zUreEyYN8SIewCDUCQkqSUPW45D7koD9TSj/nHxpE2NmMkZV6M6xFGtvrl9pqSBydGKAQ93z0eomjgLDpd+mC4yV/ZRFP1+X28ZRg0mJ/6eyf5mqQsv+nd5Og8KInCuXKIvhp46wrhEf2LJ5YXl6hLZvE+CmyWFAKvbFo4LRXW8y70pwI5PnYOK2gmaylPqYV/GdkFpkmZSo6NmKFLNyWYxBKE2D0iMxduGYMp3tXIA06rbvjo+Jfy34I9A"><span class="lk-label">보호된 내용 (개인·영업정보) — 상단에서 비밀번호 입력 시 표시</span></div><h3>7-2. 2단계 (K·B·A 브랜드, 월 300건 이상 목표)</h3><div class="locked" data-iv="dA+pSPu9SX0fok8w" data-ct="0ZlAb5C0QYMCgiqYoFZbscPKu+nbux2GmbVoIDFLkfODrYTADhZ2si3rUqz4COZ0CIBIY53Oy94ZJmQ14qBmNA9LkMhWfJoBez8pglYbGhSVY7Lg4LpKqT0cO1sq/1spXvOyfFQvTY/nanW4VY92qx45+X7I8nqa8lge0iwvYf7gxgvjYd7PWmqrJ2kdKek2oGyBnA8gdZvWKJ2SWEWIiUyVlSrUH8ZvEn+OC2ESCabgZBIlMu9XqIJyZ1JhVkQFptDN0xuiF/CxqGcqM2HtyRq9TaI0TWaOv9IEpRXPI6q6cfb3NoniSmm+BjDwTWOfsaYJHulsvn2ot6lQN0Qb7qSpgwd7cXbrAUPSSp5yEo70GoEOPA+HxwJXTBlLGoMFEMuW8KQDCrXRvnawhU8fPhWCyDspqFwPt9sYE1r2yoWZbNB8GSW+ZghwR3PLAirHRsInIl6KHgzRuJNCUjUEq/3gTS1wuD/+jaPQQpLHOn88GvTuLKcnXsZpZLYiRwFc3r0XhNoCPqGpxrDbvjG4RfJpI6jOzhErPg3YTDwMrzNXUTT5QgG6T3Rh301GX+XJh+kLXigMcCbuVA+X8YZR5riN5mRyNIxtwGfTUpGigBRS/hnvAE9A5kZ8mTPDEtlXI3j33snvLFQ1DOpOFzOkL2oiKWHWcKYQ8G5V0cBvMf6KO8O5T6qMDDzVyALzek7bAeiK+70wIs+iCUygH+giLKSPeMHhQdBqja7xxnvD5X6RVC0IM2lXoaSWipgBa7Sb+bS7CQGhvzeAM5Ls4BhGoqNkATchpN1d1fS82WbGGgRuZMuYxTvmuJGNsvHz3CdbWtMIc39/Ttmd5CeZqyI4Ld4an5DudSB6derE6KyVyQcodr2e6ccTdbEtnxx3ioay4F0pqk+C4lEgWMiTiHG0Mfzlm9xrv4lXg7CSthgltu8AjyB5CcNe1ASogB/ZW812iQN1uthdD3gBtF73jtnhGgmM2A3S8oXGRMCmkd9bk6e/+YHOr3q1/YlzUjsFYhy64zeG4+oXJKW82n8UQXnqkoMSP4Onctb7OqkEDLwjpft2syUPLRbFWVUqlhN37eLjv2C0oba7qaGTANk4WZrgOLtqOdsyx1AB/HgbLqFiNlE0ok89Ruar2mgJpGhGFMSGiyZhzke9BLJYkBvr7sAEEdd7Xxg8X3ECBmxXkYU8y7K8zLJp8Q3vDwliSzhyDkYJM49RKDTOjiNOqpx+IkGlCWtzCFUgX9o9e33diIGMmz+7OV+ZLIqZN414PhfuENdntJkwutarN5ga0Blh/t4arCjqmFtOvyGu3kRB"><span class="lk-label">보호된 내용 (개인·영업정보) — 상단에서 비밀번호 입력 시 표시</span></div><hr /></div><div class="topic" id="f0-s9"><h3 class="tt">8. Q1 미확인 항목 확인 결과</h3><div class="locked" data-iv="VDON8LWJdCWZvk9O" data-ct="vocNaCqyA/V7KAh0EGG2DK/joxhQ8LvweGophv+KvPt9S0fogM813PRD+tAbFHA2a3Pk3ZhGO1b4jhVo0twSedXpy1mmJZldh1tXMdelmc47Nnlm3ot1eNKSghLOWSwQD+pAlICxbI3vSY65GVVbyQI9hjTcl2qEER38Hw1MRqFmyT3fHzb13L+enTv2CYAeE0vD5KSrD+QM19PhYpkqXHcvngFx3OE8RpZzGh3CT2Wx1b1sx/FBzn5y0FOLYTHmpXx/09MWQk7/YNAmMG5SxIoGhcQzFUVZxKT/Ddds+kBpNd34HOg8rJT0WikUdQ/v3COmj2sr5UeIfw7P/3+tIlDKvmhskgQh5waN1dIREYb3QLDrUiN7KWhn5p167fGzJInNiuL7W8yG0XBHqb6zj9DA9NihwOuzfmLU7I1EwXZdjGYFzFIf/9FUKD8WlIvZxXM7owTme14Vdc9oZJE1ZnGHRMKs6BbRMPKMyAC6vkrwRUmBxeQVr20VRwHs4KffmSjA0grS5/ECQ1bW9jqjNIxyyj3NcxIteQUCtp3czCvf5dOeLbY3TAhFphhHR8uNez7cEX/svAkvv/f2AQLxvXw9p77/lp/r+iBF4cGiHhgrR8GutVILnx7usifV3w/mFIYr08qo4CJIhhUj3Bxlc6o9EW+VOL5Z94SdFpGoBcZVVLFAsTLLh+cPwtXImE3wyY2fTopnwAhjx1VBRtjrj/ZS1hPaRPqLnt4OEw+jiMG0OJHvS216R/4SMSu42FPHSFn4/Thfm6hDBOopZ2CgIX/WxiieZ9JcgqhvaeqbgOfw/OTbp+U4Hm/tnn3u4wdIrDdDqAbK9+3oXeTx/Y1mXfH67OAt2KlEf91BO2N7FFNOhjSgzuXKU1ZcNH291l8PqABeM92jrw85GlmWyLDPk/fxTLblMtgEHCCV3SJBx4BKH7uP9nQYD0x+9lBm0KAZaOSR0TZZtGk9k6zz+0Dpj4ig/SP51HrTCLSxGypRrAChnzz6GHPvvLyrKxSpmZ9J2OQEvDH+FS5x2YkkY20igz3c9BlN4VxHpM57XRM8iUzj+57kaMWvRp0V07P/A6UOA6S5UlE43JcLTphKjrUYaryM3C2WtUVGqvfpiDpLlPFIQw6BQc7f3LZG9iztzJCk273m+g=="><span class="lk-label">보호된 내용 (개인·영업정보) — 상단에서 비밀번호 입력 시 표시</span></div><hr /></div><div class="topic" id="f0-s10"><h3 class="tt">9. 남은 확인·결정 사항</h3><h3>9-1. 확인 (입점·상담 시)</h3><div class="locked" data-iv="/aMlnxmBRnWrNGam" data-ct="BhFgLcMzPmjFb+W3ZqSGnI+Kf1h5exMdXUA0CvwwOuwlZTCML3SlSEf4Bp4ZvO1UhEmWxLBv39xIhBcm9uVvLA+j5/4CDMCI0iBLE0VvmeBYClJR9jyRlJFtXrByabtu/og+PaUgCdtFp4Hp0xiHp0FXq532+4r4aLh1Qj5xto/hqs6ikMHSRg7MD3deOb+Gw1KBe1LvHhXQJS6S3F13jHW2pNs6ygdjMaXjcSg6YqCrJVjMzKx+Qj/T1Q6Nvdmtkv6ovmtJ3WqF1Hg8kTceAkqUKSDxgC8PKrdaQYbJ89HCW4p61lpBBfgZvryRppjX/GBCqOupvU9VlFFdIJ9c9KJYmzpALslOxnpMts69pG1rcgZ+r1ipOnZ9Ok4/ZktYr1Qc6Zg4oLnXLGP79RwqsoBoV8kK3RAzqUfcx0UquDtP8v0b0WtLUtj2l+Mu9KpnK/GAcNncQC7V92lfNeM08ZvONiscaOFzw661D/NOpG4mFND4znLTf/3kXA22mjm/jbdr8baBYlWNxkE8ioh2gBU+GJyt+02tDIDVm7oKySa2dL1TuEodWEfy6WM1XU+knMBjsszO5oEixt44cD4y16gKp72Aj7SxBCzQwwxxnn/YCEVk8ZC/6bcLMvlVwIS9nyJqrnBei5Oc7ioU7opSgztb27AFWZCpP5yixtCauj6eRHjbAmuDK9yf3ttRSb0LqnlTHKQVtiGau7Ai6TxX2aJycsvfM+ruPCu0XQlrtOmRX/l5ZnNIq7HBZzuNgb3TgexKuelNNQxHX/J32tdKYQrkB5JgWXwuXpk3S7mZKI/wsbSbzDK3iIU2SIuzcgnXBlfHq+obZISmlcT5PaFFlR0lG7nquhlw07yqjsaN8CKkAFO1MAv3MNVfEUlP3DqvQTytZhqafZvfmtjQycXEBbCFdF/r3UzImGasZJi4eDpIj1ZnXC1hMtLAy/RzO5xQxxFTztRKcSvtPyKv7izC95Mp1pHwsp2NVr5Kgq/im+uvCmMFHSdGFw3DyJ9RSJUToDCl4zAs7uq3X9fgb5g4JRN0xZghiEk+/+8Ps8Oq26ejQ0jx8eCtSNuX8tgKqp4xo4X6qwLCvbwzd92nZBOy9AhyZCV4T3JL3TxOS4Sa9j+aTCUXSArk5gH6qs7pIKPUf4GIRPxsSx+7mdOMHct7U/YVAK/lJHhkSnXa4A6pCLWqIffwNBkHjf8atUH90zM6qHrD3ZX3dup0o1hPhb+kBTDzohf5F5WMCNmanhNEedooTijYbnJxCljC86wsAwZ0JFtKnyN5LKB6TaVVoA5vtjWqn6C0T+1MviNdaaRUI8FC2LoL3d6EVCrolLHfwCtTrUPrHtnNJa1QltxVWj3guVmu8heBjEwTpcW/GC3upsxokzcWL3xFh0eDFiCJARvSAmk8lNh91Iy79HkX53XjE9f9mE4isE+5mQ=="><span class="lk-label">보호된 내용 (개인·영업정보) — 상단에서 비밀번호 입력 시 표시</span></div><h3>9-2. 사용자 결정 (Q3·Q4 전)</h3><div class="locked" data-iv="Sgsf8z7VbjgzTL9i" data-ct="+IuKPRsZ5K7QZBeusqUzV7cLfnK0DCuGXrI7BXJBifJTI7hkaVh/vPbVEr9PNf9VDgxG75GTs/w1YDtD7PYb2BqHhHngfiMEu/RlViBLJomqmleKBgkp3g18fIEW9Xs/wLSTdoqE0K4zL0FP2gsKTzSRcQ+QfJe7KdDXsJ3ut604FbpygAL6b7HFiK2fd9oOASqNxzZEl1zvKIIgtMM/pdh75BmwrP0I3tA8Lc4JNdn0C4ngUWDyDsL91sefK5DHNKu3QKu7xDpAT0oB3FQBp3caQnAf27htZXMhZlTR7eyN2DIn8/TA5RbRjw9FFMhroJJgUKo5VlnKxKWD9DTRxJpL0lLdu4RbwRbSaJv4uW14MLqspp0tgDvKSWWc6CTLcH/RRV8D0AQd+ZKkPmLfTK0fvxWszIhXTLg0au1RaLT/eUQs3HaZeck2tSWIM4njqHyQuyQZAhr+H5gLSK1nERHFoS2+nhuCvaMff7/9N7eZSWRy80fuNyzELRRcunZ5QaRZrLYQW0hcKdQQDimkdfjaeGqD7XXHBw+ciGftd6pZfdcQ5guwJeDwMKsdzgtDlvYJcZuqlED4wOa9uR6fOchhprONOQXQN5TmEZL9ZMceFZ/k2APl9YyTIZ6rPE29JcsFCzycmLfD3yrdiwdDR1+vsygwaSYB2hlXHV13U59jwhHtu/K1fLWGNazS3bzuyZrRgFIX50PXUm/2bHFfGKGoBHjZyzDrtllo3Ld2taY023TFiaTxwK7uIErN2/rgHagJBPz8UAvmPxvsm4r/x2PGrj+OQRuTzw5y4nbRg/Ei4q4Kp6nwXc0LkgsVg+j75DwHXsAlOW+Xdiq8vOLyi+i69Sbb4Jv9TR4s7br/Ga4tl/3euNc9pktsVr4hkRocd1/jdViuJtwofk0ri5X7KPGp1K8exr2Eo/bKgMe3riA7+Toh682ecJ3tf+1t4XbJwygKnM4wmIWoqu+JfRF9SzI4poUT1NWWWkZPB4BZOHbxiM/fW3Ei7GIwkPr/pZiT5OIJOIlLhIlId1QfFX3SpbA7c2HbrVAhLyWgdA2kpuOKyJ7+/6zcSEtAG/DQwxVycowUhJI7oO09XSJfe1KMSazheTG1GONgrQZcaHI/nJvyEBSLhuyCHZpRH39Syjx7QLI241x4EiDOnVdziCJHpc4ylSj8q2xRp+LDvJejAUIn7fyq6F8TCiNl3fgXTRRNagHOp/uLB6BgDXfhbdDCTbMSWkyUkGmbISwOeukGuBj3SPOvTDJqjfwRppoqweE="><span class="lk-label">보호된 내용 (개인·영업정보) — 상단에서 비밀번호 입력 시 표시</span></div></div></section><section class="file" id="f1"><h2>출처 — Q2 채널별 적용 (조회 기준 2026-11-29)</h2><p class="sub">원본 <code>Q2_채널별적용\출처_261129.md</code> · 수정 11/29 21:32</p><div class="topic" id="f1-s0"><h3 class="tt">개요</h3><div class="locked" data-iv="u5ME4rRAg0BRjBZU" data-ct="7NL+s7Fwix8l/HAxFdwKEppCUvw78kC/wxETflu10aDJimEazoQ7Mtom4banF7LMvWuJdE4x2bQ3KyfVmBcF/5ROwYV5PSiULBDgCTBdYADxbBAR76KVe5T+gHcLnKTGMU80/lFK62TnULPGrGsoiE/hO6wi7qmD1FnYcp/Lqypo3nHEixJT93N8Nux2U1FwJxJGoDZnLFYvZ6PD/TPALutr3YVws4Fpd211AETXXpG3zCyrqTQyOWa488ZRLjmMpjzvq0+c2WUNcXpF7/F1XmCThodum3rjfg/tw4WLx/UhOHgwTCEcprZQcHbeaic8lMCrcksyMjEzVaLv+7N7xQnldLy0xxlNbR/SvoRepTh1E1yogOYDqGu2dLycViXpCqaIuZNzs1oCW7HeLc7oQDE9ynbQBcjWlQ91sAPBMoEjs3C3a81QkyqKRU/LRJitOw5sgOksLWR38V7jm5PiMo24EeUFGpzQOGtgF2O6QWQXE4PmSoSA6eRt83mBqVg6UgqMC/wivRU/GMPXDWVHvG5t8nyDLKjn+9c2Ic4EfhZG/XBj5sIYCLnNEDKhjrce431blqK4M03wYHqbJfI6J4Ssa4COeV0+wQ=="><span class="lk-label">보호된 내용 (개인·영업정보) — 상단에서 비밀번호 입력 시 표시</span></div></div><div class="topic" id="f1-s1"><h3 class="tt">1. 공통 서류·세금</h3><div class="locked" data-iv="N7E/wrzmyRSLDr2F" data-ct="Lg8/WD9LubvwI8/WZJIZaM0tbl6ikvpwvO4XKlGllhUY3x1EoE0yh2En9Wh6gMzBblwhygYnh8Pp5MgR2fhtcXJxtNWAFIm6oaXysY1seAPAIVKMRY7dYaHK14bHags5xuxSwHsWHkNmGsAje2PuYums3DMacMpJlpmAkvIUCABZJK9GhGiJyN2O2qAGLy53doplzUTi7p2fStqcFEGJgnOazguSrDqVmv6PCGYcxfiikPAYcUqNT1jpKa1SmK1D7Z0dKj182eq99vEecof3mWLbAIwFdTtuGTYc3keq7wq/FhO4hgGmkgzD0NkJQFaXnPjo5ecn+G8P1uSawyYui3k/4pgrWV05ibtrZHuEohdYQ1vJJ0ORRGoCVg8RFkfYRHtTPFJ7W/br3uGmF0SzVZDTbLlU1DzMIWZzQwp6ELB/t4GGa+PEsEK/UUE2vbjIkemfVkgAtCvqcq63XyCtMJp7YmEATWvxrTHo/UP3pqDyrf+NU+SjhXzxyXRaGzo5rWgLJ1pdxavB1jGAYfbKE5L8pEUTvc8KqjZDKyQw0w18S7OM5q2GfhNnyr+DbA5tAm/q2xo0aSvtBOvILI5jpYpStbNf4BjFh+QyrQVfNToM1NKRkFoK760Uecs4RvR7nniHR0b6thoiV3nrhNc+FN7AkFInKr02ye/EIt7+GoEeSl6e26aKK+hN8G7I4cL4gd6Xjtwc9jVg/JsFYSlnQQMocWu+8+IQ9Syc4Mnu2cC9FJChtAeV2khobGnp0jMUjxVf/kvfZdDLFrRwFlRUvWrnQZ/eGZt4KK/+8nQG6LRiPdPV6eTJqJpm8Ti1D9oh/UV81s7gj14G0geTzj+GObd4OrNFcKtCTCDaKyusaeLgv5J8ZMcM1IC5nnmm3NS+fsgCdPV+h6bR+vIDcerfLHcu34O687ykuqvtco9/UONLC5l2NXO16Sb2Q+yLqngH1rBI3Yy5MiEQJIjg5hQSpSr0d6NxG7mez1GaaIgJvgag5DHaosuyC7Tgi9O1y6Nd9K3EZExK8gsmfiydmVXrGcVvOpBtwpfkliNW7owjpyHXONZYFlVLmFyvR4ikYYIwPSG+m5M/SD9Uglcu2aa89YwM010z183AO99bQJVFw9Gc9Gl/L2J+7irfaPjINnWiUNECjgG53cE5NX9wTRsvf4/6JEa9GOF8C2ZJrHqWjDQCi+8SZU1Xph5P5863hxZ71dgK95W4tGUiixcHRJ+/U0MI8mFLXpFnFtkeZZQhup+lqzxBrigiXZXpjYeYJJhYFh6+wj22FyNZf8OLqcILhkSDDn6UpTzeT/JfJacuJqAc5FivINfY1gAMMh29lg=="><span class="lk-label">보호된 내용 (개인·영업정보) — 상단에서 비밀번호 입력 시 표시</span></div></div><div class="topic" id="f1-s2"><h3 class="tt">2. 네이버 스마트스토어·N배송</h3><div class="locked" data-iv="2nhutajKJYmPCO6K" data-ct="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"><span class="lk-label">보호된 내용 (개인·영업정보) — 상단에서 비밀번호 입력 시 표시</span></div></div><div class="topic" id="f1-s3"><h3 class="tt">3. 쿠팡 Wing·로켓그로스</h3><ul>
+<li>[공식] 쿠팡 마켓플레이스 FAQ(입점 서류·수수료·정산) — https://marketplace.coupang.com/faq</li>
+<li>[공식] 쿠팡 판매 수수료표(2019-11-25 기준) — https://cloud.mkt.coupang.com/Fee-Table</li>
+<li>[공식] 로켓그로스 비용/수수료 — https://marketplace.coupang.com/rocketgrowth-fee-after-zerocostpromotion</li>
+<li>[2차] 쿠팡 판매자 가이드·서비스 이용료(2026-09-08) — https://1point.kr/blog/business-insights/coupang-marketplace-selling-guide/</li>
+<li>[2차] 로켓그로스 저가 상품 할인 — https://1point.kr/blog/?p=8266</li>
+<li>[2차] 쿠팡 배송비 수수료 — https://www.windly.cc/blog/coupang-fees</li>
+<li>[2차] 로켓그로스 사이즈 등급 — https://www.windly.cc/blog/2025-coupang-rocket-growth-fee</li>
+<li>[2차] 정산 일정 — https://clobe.ai/blog/settlement-deposit-revenue</li>
+<li>[2차] 로켓그로스 정가·프로모션 기한·보관료(2026-06-17) — https://oscsnm.com/rocket-growth-cost-guide-2026/</li>
+<li>[언론] 쿠팡 파트너 택배사 프로그램(아시아경제, 2020) — https://www.asiae.co.kr/en/article/2020112508451362706</li>
+<li>[언론] 비와우 무료배송 기준 변경(경향신문, 2026-03-17) — https://www.khan.co.kr/article/202603171613001</li>
+<li>[언론] 로켓그로스 비용 구조(SBS Biz) — https://biz.sbs.co.kr/amp/article/20000108911</li>
+<li>[2차] 쿠팡 지재권 신고 가이드 — https://www.windly.cc/blog/coupang-intellectual-property-claim-guide</li>
+<li>[2차] 지재권 신고 법률 상담 — https://www.lawtalk.co.kr/posts/98685</li>
+</ul></div><div class="topic" id="f1-s4"><h3 class="tt">4. 오픈마켓</h3><ul>
+<li>[2차] 11번가 카테고리 수수료(2025-10-15) — https://newneek.co/@windly/article/36160</li>
+<li>[언론] 11번가 서버이용료(바이라인네트워크, 2024-01-04) — https://byline.network/2024/01/04_120401</li>
+<li>[언론] 11번가 슈팅셀러(바이라인네트워크, 2024-03-20) — https://byline.network/2024/03/20_11st/</li>
+<li>[언론] G마켓·옥션 서버이용료(딜사이트, 2024-06-10) — https://dealsite.co.kr/articles/123574</li>
+<li>[언론] G마켓 2026 수수료 개편(전자신문, 2026-08-18) — https://www.etnews.com/20260818000300</li>
+<li>[언론] G마켓 신규 셀러 제로수수료 예고(다음) — https://v.daum.net/v/20251021113146933</li>
+</ul></div><div class="topic" id="f1-s5"><h3 class="tt">5. 자사몰</h3><ul>
+<li>[2차] 카페24 요금·PG 요율 — https://wikidocs.net/blog/@history/25902/</li>
+<li>[2차] 카페24 PRO 수수료·정산 가이드 — https://docs.channel.io/cafe24pro/ko/articles/%EC%88%98%EC%88%98%EB%A3%8C--%EC%A0%95%EC%82%B0-%EA%B0%80%EC%9D%B4%EB%93%9C-9784dbb8</li>
+<li>[공식] 아임웹 요금제 — https://imweb.me/price</li>
+<li>[공식] 식스샵 요금제 — https://www.sixshop.com/pricing</li>
+</ul></div><div class="topic" id="f1-s6"><h3 class="tt">6. OMS·택배</h3><ul>
+<li>[공식] 샵링커 요금 — https://www.shoplinker.co.kr/price/price_info</li>
+<li>[2차] 쇼핑몰 통합관리 솔루션 비교(2026-08-21) — https://airo.it.kr/guide/shopping-mall-integration-comparison</li>
+<li>[언론] 사방넷 미니 출시(바이라인네트워크, 2025-07-22) — https://byline.network/2025/07/22_200387/</li>
+<li>[2차] 1인 셀러 통합관리 가이드(샵링커 블로그) — https://blog.shoplinker.co.kr/e-commerce-integration-solution-guide-solo-seller-2026</li>
+<li>[언론] 준등기 500g 확대(SBS Biz) — https://biz.sbs.co.kr/amp/article/20000304451</li>
+<li>[언론] 준등기 요금·우편함 접수(디지털타임스) — https://www.dt.co.kr/article/12061631</li>
+</ul></div><div class="topic" id="f1-s7"><h3 class="tt">7. 해외 채널</h3><ul>
+<li>[공식] 큐텐재팬 카테고리 수수료표 — https://www.qoo10.jp/gmkt.inc/Popup/PopupGoodsCategoryFee.aspx</li>
+<li>[2차] 큐텐 입점·해외 판매 수수료 — https://www.i-boss.co.kr/ab-6141-69153</li>
+<li>[2차] 큐텐 K-뷰티 트렌드·입점 — https://windly.cc/blog/japan-qoo10-kbeauty-trend</li>
+<li>[공식] Qxpress 스마트 쉬핑 안내(2023) — https://img.ecnomikata.com/img_contents/pr/pdf_files/41505_pdf_3_QxSmartShipping_20230312.pdf</li>
+<li>[공식] TracX Logis — https://www.tracxlogis.com/efa</li>
+<li>[언론] 일본 1만 엔 이하 소비세 면제 폐지(2026-04-10) — https://sogyotecho.jp/1man-menzei-haishi/</li>
+<li>[공식] 일본 재무성 소액 수입 검토 자료 — https://www.mof.go.jp/about_mof/councils/syogakuyunyuwg/syogakuyunyuwg_gijihaihu/20250612/shiryo1.pdf</li>
+<li>[2차] 쇼피 국가별 수수료(2026-07-10) — https://www.acsell.ai/blog/guides/shopee-fees</li>
+<li>[2차] 쇼피 기술지원 수수료 — https://www.bigseller.pro/blog/articleDetails/4190.htm?source=app</li>
+<li>[공식] 쇼피코리아 싱가포르·말레이 수수료 공지 — https://shopee.kr/edu/article/27559</li>
+<li>[공식] 쇼피코리아 대만 수수료 공지 — https://shopee.kr/edu/article/26046</li>
+<li>[2차] 쇼피 입점 조건 — https://sellernow.co.kr/post/500289</li>
+<li>[공식] 아마존 재팬 계정 등록·요금제 — https://sell.amazon.co.jp/sell/account-registration</li>
+<li>[언론] 아마존 미국 요금제(바이라인네트워크, 2019) — https://byline.network/2019/03/23-36/</li>
+<li>[2차] 아마존 US·JP 가입 서류(카페24 글로벌) — https://docs.channel.io/cafe24global/ko/articles/아마존-US--JP-241c8315</li>
+<li>[공식] 아마존 미국 2026 수수료 변경 — https://sellingpartners.aboutamazon.com/update-to-u-s-referral-and-fulfillment-by-amazon-fees-for-2026</li>
+<li>[2차] 아마존 FBA 저가 요율·할증 — https://amzprep.com/amazon-fba-fees/</li>
+<li>[2차] 아마존 2027 FBA 개정 — https://ppc.land/amazon-sellers-face-average-0-19-fba-fee-rise-from-january-15-2027/</li>
+<li>[공식] Small and Light 종료 — https://developer-docs.amazon.com/sp-api/changelog/fba-small-and-light-program-deprecation</li>
+<li>[언론] 아마존 재팬 저가 FBA 개정(2024) — https://netshop.impress.co.jp/node/11874</li>
+<li>[공식] 미국 소액면세 무기한 정지(Federal Register, 2026-06-24) — https://www.federalregister.gov/documents/2026/06/24/2026-12670/indefinite-suspension-of-the-de-minimis-exemption-for-merchandise-arriving-through-all-modes-other</li>
+<li>[2차] 국제무역법원 판결 해설(Troutman) — https://www.troutman.com/insights/the-800-free-pass-is-gone-cit-confirms-president-can-eliminate-de-minimis-tariff-exemption/</li>
+<li>[2차] 미국 우편 관세 전환 — https://docs-type-13-faqs.www.zonos.com/ieepa-tariff-ruling-updates</li>
+<li>[2차] 미국행 K-Packet 중단 — https://docs.channel.io/dknotification/en/articles/Shipping-Options-Adjustment-due-to-US-Customs-Policy-Change-fe782e1d</li>
+<li>[공식] Etsy 판매 수수료 — https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy</li>
+<li>[공식] Etsy Payments 정책 — https://www.etsy.com/legal/etsy-payments/</li>
+<li>[2차] Etsy 한국 수수료 계산 — https://globalfeecalculator.com/etsy-fee-south-korea/</li>
+<li>[2차] 쇼피파이 요금 — https://www.websitebuilderexpert.com/shopify-pricing</li>
+<li>[공식] 국제우편요금 고시(K-Packet) — https://www.law.go.kr/LSW/flDownload.do?flSeq=166636743</li>
+<li>[2차] K-Packet EU 일부 국가 제한 — https://docs.channel.io/dknotification/en/articles/Notice-Changes-to-Korea-Post-Service-Availability-for-Certain-EU-Countries-15c235cf</li>
+<li>[공식] 관세청 수출통관 안내서(2023) — https://www.customs.go.kr/upload/call/ebook/230901/autoalbum/page/230724152223814/RealData/seoul%20Regional%20customs.pdf</li>
+<li>[공식] 전자상거래 수출 목록통관 확대(korea.kr) — https://m.korea.kr/briefing/pressReleaseView.do?newsId=156549918</li>
+<li>[2차] 간이수출신고 상향(법무법인 대륜) — https://www.daeryunlaw.com/newsletter/news/46</li>
+<li>[공식] 우체국 EMS 수출신고 안내 — https://ems.epost.go.kr/postal/front/ems/info/info_05.jsp</li>
+</ul></div><div class="topic" id="f1-s8"><h3 class="tt">8. 품목 규정</h3><ul>
+<li>[2차] 원산지 표시 위반 과징금(법무법인 세종) — https://www.shinkim.com/kor/media/newsletter/2762</li>
+<li>[공식] 산업통상부 원산지 표시 위반 안내 — https://www.motir.go.kr/kor/24/violation</li>
+<li>[2차] 원산지 현품 표시 방법(논문) — https://koreascience.or.kr/article/JAKO201312061569125.pdf</li>
+<li>[공식] 대외무역관리규정 개정 행정예고 첨부 — https://www.motir.go.kr/attach/down/aa4abe331409819421ff269b271f06a6/4fbdbf751c8503512484f19763f5aec9/007d741c7b5aa2f9ec3e7211ce70c950</li>
+<li>[언론] 온라인 원산지 표시 개정(SBS Biz, 2026-06) — https://biz.sbs.co.kr/amp/article/20000316163</li>
+<li>[공식] 국가기술표준원 어린이제품 안전관리 — https://kats.go.kr/content.do?cmsid=501</li>
+<li>[2차] 어린이제품 정의·KC 미표시 판매 금지 — https://elementkorea.kr/?p=5852</li>
+<li>[2차] 한국건설생활환경시험연구원 어린이제품 안전확인 — https://kcl.re.kr/site/homepage/menu/viewMenu.do?menuid=001012006002</li>
+</ul></div></section></div></div></main><footer>마지막 원본 변경 2026-12-01 01:01 · 로컬 MD 기준 자동 생성 · 엑셀·노션은 별도 원본</footer></body></html>
