@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="14">
+  <rect width="900" height="560" fill="#ffffff"/>
+  <text x="20" y="30" font-size="18" font-weight="700">겹치는 순서와 크기 (단위 mm, 실제 비율 약 3배 확대)</text>
+
+  <!-- 왼쪽: 인덱스 탭 + 슬리브 + 탑로더 -->
+  <text x="20" y="62" font-weight="700">① 카드 → ② 슬리브 + 인덱스 탭 → ③ 탑로더</text>
+  <!-- 탑로더 77x101 -->
+  <rect x="60" y="130" width="231" height="303" rx="8" fill="#eef4fb" stroke="#35628f" stroke-width="2"/>
+  <path d="M150 130 q25 26 50 0" fill="#ffffff" stroke="#35628f" stroke-width="2"/>
+  <!-- 슬리브 66x91 (탑로더 바닥에 닿음) -->
+  <rect x="76" y="154" width="198" height="273" fill="#ffffff" stroke="#8a8a8a" stroke-dasharray="5 3" stroke-width="1.5"/>
+  <!-- 카드 63x88 -->
+  <rect x="81" y="160" width="189" height="264" rx="6" fill="#f6e7b8" stroke="#b08b2c"/>
+  <text x="130" y="300" fill="#6b5514">카드 63×88</text>
+  <!-- 인덱스 탭 25x28: 아래 14 접착, 위 14 손잡이 -->
+  <rect x="138" y="112" width="75" height="42" rx="6" fill="#ffd9e3" stroke="#c2476a" stroke-width="1.5"/>
+  <rect x="138" y="154" width="75" height="42" fill="#ffffff" fill-opacity="0.55" stroke="#c2476a" stroke-dasharray="3 3" stroke-width="1.5"/>
+  <text x="300" y="118" fill="#c2476a" font-weight="700">인덱스 탭 25×28</text>
+  <text x="300" y="138" fill="#c2476a">위 절반 = 손잡이(접착 없음)</text>
+  <text x="300" y="158" fill="#c2476a">아래 절반 = 투명 접착면</text>
+  <text x="300" y="178" fill="#c2476a">→ 슬리브 '겉면'에만 붙음</text>
+  <line x1="296" y1="132" x2="214" y2="132" stroke="#c2476a"/>
+  <text x="300" y="232" fill="#555">슬리브 66×91 (점선)</text>
+  <text x="300" y="262" fill="#35628f" font-weight="700">탑로더 35pt 3×4</text>
+  <text x="300" y="282" fill="#35628f">겉 약 77×101 / 안 약 70×98</text>
+  <text x="60" y="456" fill="#555">탑로더 입구에서 슬리브 윗변까지 약 7 내려감</text>
+  <text x="60" y="476" fill="#555">→ 탭이 없으면 손가락이 안 닿아 '안 빠짐'</text>
+
+  <!-- 오른쪽: 팀백 80x103+30 -->
+  <text x="560" y="62" font-weight="700">④ 팀백 (탑로더째 넣고 닫음)</text>
+  <!-- 플랩 30 -->
+  <path d="M580 130 l18 -90 h204 l18 90 z" fill="#f3fbf3" stroke="#3a8a4a" stroke-width="2"/>
+  <rect x="604" y="52" width="192" height="14" fill="#9fd3a8"/>
+  <text x="640" y="92" fill="#3a8a4a">플랩 30 (접착 띠)</text>
+  <!-- 몸통 80x103 -->
+  <rect x="580" y="130" width="240" height="309" fill="#f3fbf3" fill-opacity="0.6" stroke="#3a8a4a" stroke-width="2"/>
+  <rect x="585" y="134" width="231" height="303" rx="8" fill="#eef4fb" stroke="#35628f" stroke-width="1.5"/>
+  <text x="640" y="290" fill="#35628f">탑로더 77×101</text>
+  <text x="560" y="462" fill="#3a8a4a" font-weight="700">팀백 몸통 80×103 + 플랩 30</text>
+  <text x="560" y="482" fill="#555">좌우 여유 약 3, 위 여유 약 2 → 딱 맞는 규격</text>
+  <text x="560" y="502" fill="#555">플랩을 뒤로 접어 붙이면 입구가 막혀 먼지 차단</text>
+  <text x="20" y="540" fill="#888" font-size="12">자체 제작 그림. 치수는 판매처 표기·기존 조사값 기준이며 샘플 실측 전 값임.</text>
+</svg>

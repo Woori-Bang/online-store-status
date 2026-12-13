@@ -1,0 +1,1225 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Q7-11. 스토어 단일 vs 분리 | 온라인 스토어</title><style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2430;--mut:#5f6b7a;--line:#e3e7ed;--acc:#2f6fed;--ok:#1f9d55;--wait:#8a94a3;--dec:#c47a00;--lock:#7a4fd6;--code:#f1f3f6}
+@media (prefers-color-scheme:dark){:root{--bg:#12151a;--card:#1b2027;--ink:#e6eaf0;--mut:#9aa5b4;--line:#2b323c;--acc:#6b9bff;--ok:#4cc38a;--wait:#7d8796;--dec:#f0b13a;--lock:#a98bf0;--code:#232a33}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+header.top{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);padding:10px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header.top .brand{font-weight:700}header.top .sp{flex:1}
+.unlock{display:flex;gap:6px;align-items:center;font-size:13px}
+.unlock input{padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:150px}
+.unlock button{padding:5px 10px;border:0;border-radius:6px;background:var(--lock);color:#fff;cursor:pointer}
+.unlock .st{color:var(--mut)}
+main{max-width:1180px;margin:0 auto;padding:24px 20px 60px}
+h1{font-size:26px;margin:4px 0 6px}.sub{color:var(--mut);margin:0 0 20px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:22px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.stat b{display:block;font-size:24px}.stat span{color:var(--mut);font-size:13px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--ok)}
+h2.sec{font-size:18px;margin:28px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.qcard{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--ink);transition:.15s}
+a.qcard:hover{border-color:var(--acc);text-decoration:none;transform:translateY(-2px)}
+.qcard .hd{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.qid{font-weight:700;font-size:13px;background:var(--code);padding:2px 8px;border-radius:5px}
+.badge{font-size:12px;padding:2px 8px;border-radius:20px;color:#fff}
+.b-done{background:var(--ok)}.b-wait{background:var(--wait)}.b-merged{background:var(--wait)}.b-doing{background:var(--acc)}.b-dec{background:var(--dec)}
+.qcard h3{margin:2px 0 6px;font-size:16px}.qcard p{margin:0;color:var(--mut);font-size:13.5px}
+.qcard .go{margin-top:10px;font-size:13px;color:var(--acc)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+.tw{overflow-x:auto;margin:10px 0}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--code)}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:12.5px}
+pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto}pre code{background:none;padding:0}
+.recent li{margin:3px 0}.recent .d{color:var(--mut);font-size:12.5px;margin-left:6px}
+.layout{display:grid;grid-template-columns:270px 1fr;gap:26px;align-items:start}
+nav.toc{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px}
+nav.toc .fh{font-weight:700;margin:10px 0 4px;font-size:13px;color:var(--mut)}nav.toc .fh:first-child{margin-top:0}
+nav.toc a{display:block;padding:3px 6px;border-radius:5px;color:var(--ink)}nav.toc a:hover{background:var(--code);text-decoration:none}
+.file{margin-bottom:34px}.file>h2{font-size:20px;border-bottom:2px solid var(--line);padding-bottom:6px}
+.topic{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 20px 14px;margin:14px 0;scroll-margin-top:70px}
+.topic>h3.tt{font-size:16.5px;margin:12px 0 6px;color:var(--acc)}
+.topic h3,.topic h4{font-size:15px}
+.locked{border:1px dashed var(--lock);border-radius:8px;padding:12px;margin:10px 0;color:var(--lock);font-size:13px;background:color-mix(in srgb,var(--lock) 6%,transparent)}
+.locked.inline{display:inline-block;padding:1px 8px;margin:0;border-radius:5px}
+.unlocked{border-left:3px solid var(--lock);padding-left:10px;margin:8px 0}
+.crumb{font-size:13px;margin-bottom:8px}
+.note{font-size:13px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0}
+img{max-width:100%;border-radius:8px}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
+@media (max-width:860px){.layout{grid-template-columns:1fr}nav.toc{position:static;max-height:none}}
+</style><script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad:true,theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});window.mermaid=mermaid;</script><script>
+const SALT="odacvP6xmkUYCPUxyPGZlg==",ITER=150000;
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function keyOf(pw){const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+return crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(SALT),iterations:ITER,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);}
+async function unlockAll(pw,silent){const st=document.getElementById("lkst");const els=[...document.querySelectorAll(".locked")];
+if(!els.length){if(st)st.textContent="보호 항목 없음";return true;}
+try{const k=await keyOf(pw);for(const el of els){const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(el.dataset.iv)},k,b64(el.dataset.ct));
+const n=document.createElement(el.tagName==="SPAN"?"span":"div");n.className=el.tagName==="SPAN"?"":"unlocked";n.innerHTML=new TextDecoder().decode(pt);el.replaceWith(n);}
+sessionStorage.setItem("osp",pw);if(document.getElementById("lkrem")?.checked)localStorage.setItem("osp",pw);
+if(st)st.textContent="보호 내용 표시 중";const f=document.querySelector(".unlock form");if(f)f.style.display="none";
+if(window.mermaid){try{await mermaid.run({querySelector:".unlocked pre.mermaid"});}catch(e){}}return true;}
+catch(e){if(!silent&&st)st.textContent="비밀번호가 맞지 않음";return false;}}
+document.addEventListener("DOMContentLoaded",()=>{const f=document.querySelector(".unlock form");
+if(f)f.addEventListener("submit",e=>{e.preventDefault();unlockAll(document.getElementById("lkpw").value,false);});
+const saved=sessionStorage.getItem("osp")||localStorage.getItem("osp");if(saved)unlockAll(saved,true);});
+</script></head><body>
+<header class="top"><a class="brand" href="index.html">온라인 스토어 현황판</a><a href="roadmap.html">로드맵 전체</a><span class="sp"></span>
+<div class="unlock"><form><input id="lkpw" type="password" placeholder="보호 내용 비밀번호" autocomplete="current-password">
+<label title="이 브라우저에 저장"><input id="lkrem" type="checkbox"> 기억</label><button>표시</button></form><span id="lkst" class="st"></span></div></header>
+<main><div class="crumb"><a href="index.html">현황판</a> › Q7-11</div><h1>Q7-11. 스토어 단일 vs 분리 <span class="badge b-done">완료</span></h1><p class="sub">12/08 사용자 요청: 해외 구매대행과 사입 판매(탑로더)를 스토어 하나로 할지 나눌지, 나누면 사업자등록이 2개 필요한지 검토</p><div class="note"><b>로드맵 상태</b> · ✅ 12/08 — <code></code>. 추천 (라): 사업자 1개·스토어 1개로 시작, 조건 충족 시 같은 사업자로 스토어 추가. 같은 사업자의 스토어 추가는 가능(최대 3개)하나 가입 6개월 + 최근 3개월 매출 800만 원 + 구매만족 4.5 + 이용정지 이력 없음 조건이라 빨라야 2027-07. 사업자 2개는 법적 필수 아님, 내려면 사업장(주소) 2곳 필요하고 간이과세는 전 사업장 합산 판정. 구매대행 공개 시점은 굿서비스 점수에 해외배송 주문이 합산되는지(U1) 확인 결과로 분기: 합산이면 탑로더 스토어에 올리지 않고 타 마켓(11번가 글로벌·G마켓)에서 시험 또는 3/8주로 미룸. 11번가는 한 사업자번호로 국내·해외 병행 불가. 한계: 네이버 공식 문서 접근 차단으로 네이버 내용은 전부 2차 자료, 제재 단위(스토어/사업자)·525105 간이 배제 여부 미확인. ✅ 12/08 사용자 &#x27;S1~S4 추천안 확정&#x27;: S1 사업자 1개·스토어 1개로 시작(조건 충족 시 같은 사업자로 스토어 추가), S2 525105는 126 확인에서 간이과세 영향 없으면 12/14 등록에 함께·불명확하면 탑로더 오픈 후 정정으로 추가, S3 구매대행 공개 시점은 굿서비스 합산 여부(U1) 확인 결과에 따름, S4 합산이면 타 마켓에서 시험. ⏳ S2~S4는 사용자 확인(126, 판매자센터) 결과 대기. 사용자 확인 C1~C8(C1~C3 국세상담센터 126은 12/13까지)</div><div class="layout"><nav class="toc"><div class="fh">스토어 단일 vs 분리 검토 보고서 (Q7-11)</div><a href="#f0-s0">개요</a><a href="#f0-s1">요약표</a><a href="#f0-s2">1. 직접 질문에 대한 답</a><a href="#f0-s3">2. 단일 스토어 vs 분리 스토어 비교 (같은 사업자 기준)</a><a href="#f0-s4">3. 시나리오 비교</a><a href="#f0-s5">4. 추천</a><a href="#f0-s6">5. 12/14 사업자등록 전에 정할 것·확인할 것</a><a href="#f0-s7">6. 미확인 목록</a><a href="#f0-s8">7. 조사 한계</a><a href="#f0-s9">8. 산출물</a><div class="fh">Q7-11 스토어 단일 vs 분리 검토 — 출처</div><a href="#f1-s0">개요</a><a href="#f1-s1">1. 네이버 스마트스토어 — 스토어 추가(복수 스토어)</a><a href="#f1-s2">2. 네이버 스마트스토어 — 페널티·등급·굿서비스</a><a href="#f1-s3">3. 네이버 스마트스토어 — 해외상품(구매대행)</a><a href="#f1-s4">4. 타 오픈마켓</a><a href="#f1-s5">5. 사업자등록·부가가치세·소득세</a><a href="#f1-s6">6. 통신판매업·관세청 등록</a><a href="#f1-s7">7. 내부 자료(읽기만)</a><a href="#f1-s8">8. 자료 충돌·미확인 정리</a></nav><div><section class="file" id="f0"><h2>스토어 단일 vs 분리 검토 보고서 (Q7-11)</h2><p class="sub">원본 <code>Q7-11_스토어분리검토\스토어분리검토_보고서_261208.md</code> · 수정 12/08 00:52</p><div class="topic" id="f0-s0"><h3 class="tt">개요</h3><ul>
+<li>작성일: 2026-12-08 (정책·법령 확인일 동일)</li>
+<li>질문: ① 사입 판매(탑로더 세트)와 해외 구매대행을 한 스토어에서 할지 나눌지 ② 나누면 사업자등록도 2개 필요한지, 같은 사업자로 스토어만 2개 낼 수 있는지</li>
+<li>전제: 12/14주 사업자등록(간이과세 신청), 2/1 탑로더 오픈(3PL 출고), 구매대행은 1월 중순 또는 3/8주 시작(결정 대기), 주 운영 7시간 상한, 리스크·노동·초기 비용 최소화 원칙</li>
+<li>조사 방법: 공개 페이지 열람·검색만(가입·로그인·문의·결제·다운로드 없음)</li>
+<li>근거 수준 표기: [공식] 법령·기관·마켓 공식 페이지 직접 열람 / [공식 요지] 예규 검색 화면의 요지만 확인 / [2차] 블로그·언론·공지 전재본 / [추정] 자료 조합 해석 / [미확인] 근거 미확보</li>
+<li>중요 한계: 네이버 스마트스토어 판매자 도움말·공지·약관은 자동 열람이 전부 차단됨 → 네이버 관련 내용은 전부 [2차] 이하. 확정 전 판매자센터에서 직접 확인 필요(5-2)</li>
+<li>법·세금 내용은 공개 자료 요약이며 법률·세무 자문이 아님. 실제 적용 전 국세상담센터(126)·관할 세무서·세무사 확인 필요</li>
+</ul><hr /></div><div class="topic" id="f0-s1"><h3 class="tt">요약표</h3><div class="locked" data-iv="y7kJYIrAk/XKZ6uF" data-ct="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"><span class="lk-label">보호된 내용 (개인·영업정보) — 상단에서 비밀번호 입력 시 표시</span></div><hr /></div><div class="topic" id="f0-s2"><h3 class="tt">1. 직접 질문에 대한 답</h3><h3>1-1. 한 사업자등록번호로 스마트스토어 2개 이상 운영 가능한가</h3><div class="locked" data-iv="/JOpeRodBWNaRVQs" data-ct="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"><span class="lk-label">보호된 내용 (개인·영업정보) — 상단에서 비밀번호 입력 시 표시</span></div><ul>
+<li>이 사업 적용</li>
+<li>가입 예정 2026-12-28~2027-01-03 → 요건 ① 충족은 2027-07 초 이후</li>
+<li>요건 ② = 월 평균 약 267만 원. 탑로더 판매가 11,900~13,900원 기준 월 약 190~225건 필요 → 1단계 예상 월 50~100건으로는 미달. 구매대행 매출을 합쳐도 월 25건 상한에서는 부족 → 현실적인 충족 시점은 2단계(월 300건 목표) 이후</li>
+<li>상품군 조건: 카드 보관용품과 키캡·공예 몰드·목공 지그는 소카테고리가 달라 충족으로 보임[추정]</li>
+<li>과거 수치(매출 500만 원·만족도 85%·최대 4개)는 스토어팜 시절 구 기준으로 보임. '스토어 추가 이력이 있으면 재신청 불가'라는 서술의 정확한 의미는 미확인</li>
+<li>일부 자료는 '1사업자번호 = 1스토어 원칙'이라며 별도 사업자등록만 대안으로 제시(추가 제도 미언급) → 자료 충돌. 다수 자료와 요건 수치가 일치하는 '추가 제도 있음' 쪽을 채택</li>
+</ul><h3>1-2. 스토어를 나누려면 사업자등록이 2개 필요한가</h3><ul>
+<li>결론: 법·플랫폼 규정상 필수 아님. 다만 '지금 당장 2개'를 원하면 사업자 2개가 유일한 경로(추가 스토어 요건을 신규 판매자가 못 채우기 때문)</li>
+<li>개인사업자의 사업자등록 2개 보유</li>
+</ul><div class="locked" data-iv="Jb961e2To6GrgUE6" data-ct="WWOGfUak8jT81+e+hDjMmjZ5W12sUdS+I1VvhqZOL+JFEoCwi1C7bEx7tp9aTDwXm+Ipu6nuKsD5IMncKlDGsj164KBJ7gK/+7bzU5YlBV7opJMrc5cOMCZcc42peubIkxcMygZcIieAZGi8DVZGFqrLQkzErw3AiJmHlYVHwfbSUAcIJXtX30dS9OX2clvz7pVm026MOb4aAT8PHJAoXFWuv5IA58mc+mYu39JAEl3JRsnQWb86F0dVR94YlNG17jtmn4bYh4ivRrjfrZdGg0cMnxllEpigC6aeRhYdfPIG0CUDz+h8nyxcVcyBC6JmE5NybgdQWq7nY50Hr2p8sRkLaC4Y/CSgSug6IAWdUdKlkOcY31fgEXvbjR6lEFycl6rMY49KVXrdgP2JHrSJ0ZqkGrQQeaLGfRjJwwOceFdBcP/ahkkH6ds4iVLTAjsEtPNiJTYselRJPteZSEb8LPZ5ezs0us/Xh+gaJfrAZRK+Nt+K2pjgcM54XIGhnLDZaghFo+fns/RaZoeo5/sktQIDKoLx850BnIDH8w/fI0SYUBBwcdHVwTATE7eocKwPJ2SZhX0JOFUY/XTpz/gm/Dxx6o2BCJ9ylaksreFimk26EU0VGsFcNcSwvCreJMLI57WK+Ewx7yTlqY19xHRsHT61nvDSwh9mg/kbBLMMrKz1wH6Ow0qIWrQmFaCCNEAnxyiqWkZjcIm/18shkiNkZjkuSPehKjZ/XKqCfiC1NFl/oK3BZvy2rT+isgyQ5tSYtrfZlYYp4Jw4X+YzJjcPYnXuAdEErbBVl07kCY8s6Drqf2yx1y9VSuJiPxaen8DQzz5p1kJa7mYQLYpuuKxUDUz/keiVEOcEsyvedgDM6411JHauwSyxP4PlqghIWRvOqXdCMe1UhwgZ6Feo8SDI9kGM21jCEGVnKZHT6+BgQSd3QjyP4B4Watdm9q4rz1RaH02bsY2HBTCL/j0BGFZCdB92+9p7/P8Weg6dMvJcoZUCNqs+Qf9XEZEVGOBpY86NskP5eVfvdpmDg+4SHM8821ISZ+TcxYyP+ou6qq6n5M4kKTbCxqJ55k/dmtJPmHMOY67As3XtRa3hZYlSvfTqsNgfWJ+xyC9AVLWIjCZsuZATI2ZMVhNC8JFJGq9YlqIAK0qS1BAywiqNZHZDh4JJ4GlWxBQ5iR0l2+giSR83NsLa5fOoBvWDxB1jzOR3bxsqWzb9+Nv1wI8LrPuM3lLN77McFByF+atKY5sTccX3M/gs63Ig"><span class="lk-label">보호된 내용 (개인·영업정보) — 상단에서 비밀번호 입력 시 표시</span></div><ul>
+<li>사업자 2개일 때 세금·보험 영향</li>
+</ul><div class="locked" data-iv="wDdQHRU/DC4OAyw4" data-ct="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"><span class="lk-label">보호된 내용 (개인·영업정보) — 상단에서 비밀번호 입력 시 표시</span></div><ul>
+<li>기존 Q8 결정 E7(사업자 분리로 간이 유지 = 비추천)과 같은 방향: 합산 판정이라 절세 효과가 없고, 실질이 한 사업인데 나누면 실질과세 쟁점만 생김</li>
+<li>참고: 사용자는 이미 주택임대(면세) 사업자가 있고 스토어 사업자를 별도 등록하는 안(Q8 E8)이 추천된 상태 → (다)안이면 사업자번호 3개 관리</li>
+</ul><h3>1-3. 다른 오픈마켓(같은 사업자로 계정 여러 개)</h3><div class="tw"><table>
+<thead>
+<tr>
+<th>마켓</th>
+<th>복수 계정</th>
+<th>구매대행·국내 상품 병행</th>
+<th>제재 범위</th>
+<th>근거 수준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11번가</td>
+<td>사업자번호당 최대 3개. 가입 6개월, 판매등급 3등급 이상(신용점수 100점·판매 1,000만 원), 최근 3개월 정지 이력 없음. 대표 아이디와 같은 회원유형·다른 카테고리만</td>
+<td>불가. 해외 발송은 '글로벌 사업자셀러'만, 글로벌은 국내 발송 불가. 한 사업자번호로 국내·해외 동시 판매 불가 → 병행은 사업자번호 2개</td>
+<td>등급은 아이디별. 정지·위반 이력이 있으면 복수 아이디 제한·회수</td>
+<td>공식(FAQ, 게시일 없음). 2023 셀러존 글은 '병행 가능'으로 상반</td>
+</tr>
+<tr>
+<td>G마켓·옥션</td>
+<td>기존 포함 최대 3개. 가입 6개월, 최근 3개월 매출 500만 원·300건, 직권 제재 없음, 서비스품질 4항목 우수</td>
+<td>해외직구 판매 권한 승인 후 상품별 '해외발송' 선택 → 한 ID 혼합 가능으로 해석</td>
+<td>중복등록은 사업자번호 기준 판단, 상습 시 전 아이디·옥션까지 제한</td>
+<td>공식 / 혼합은 추정</td>
+</tr>
+<tr>
+<td>쿠팡</td>
+<td>입점은 사업자번호 기준. 같은 번호 다계정 가부 미확인</td>
+<td>일반 가입 후 상품별 구매대행 설정이라는 2차 자료(2019). 공식 미확인</td>
+<td>주문이행 점수 90점 미만(최근 14일) 시 전체 상품 노출 정지</td>
+<td>공식(점수 공지) / 나머지 2차·미확인</td>
+</tr>
+<tr>
+<td>롯데온</td>
+<td>미확인</td>
+<td>해외직구 별도 권한 승인, 업체 부호 미등록 시 권한 회수</td>
+<td>미확인</td>
+<td>2차</td>
+</tr>
+<tr>
+<td>톡스토어</td>
+<td>같은 사업자번호로 신규 그룹 생성 선택지 있음</td>
+<td>구매대행 화장품·식품은 추가 서류</td>
+<td>미확인</td>
+<td>공식(일부)</td>
+</tr>
+</tbody>
+</table></div><ul>
+<li>공통 패턴: 주요 마켓 모두 '같은 사업자 추가 계정 = 6개월 + 실적' 구조 → 신규 판매자는 어디서도 처음부터 분리 불가</li>
+<li>시사점: 탑로더를 팔지 않는 마켓(11번가·G마켓)에 구매대행만 올리면 사업자 1개로도 플랫폼 단위 격리가 됨(4장 분기표)</li>
+</ul><hr /></div><div class="topic" id="f0-s3"><h3 class="tt">2. 단일 스토어 vs 분리 스토어 비교 (같은 사업자 기준)</h3><h3>2-1. 리스크 격리</h3><div class="tw"><table>
+<thead>
+<tr>
+<th>제재·지표</th>
+<th>적용 단위</th>
+<th>분리 시 탑로더 보호</th>
+<th>근거 수준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>판매자 등급(씨앗~플래티넘)·굿서비스 점수</td>
+<td>스토어별로 보임</td>
+<td>보호됨</td>
+<td>추정</td>
+</tr>
+<tr>
+<td>판매관리 페널티(발송 지연 1~3점, 품절 취소 2점, 반품·교환 지연 1점)</td>
+<td>미확인</td>
+<td>불명</td>
+<td>2차·미확인</td>
+</tr>
+<tr>
+<td>단계 제재(주의 → 경고: 7일 신규 등록 제한 → 이용제한)</td>
+<td>스토어 계정 단위로 보이나 미확인</td>
+<td>불명</td>
+<td>미확인</td>
+</tr>
+<tr>
+<td>고의적 부당행위(국내 출고지로 등록 후 해외 배송 등)</td>
+<td>'판매자 단위' 누적 1년</td>
+<td>보호 안 될 가능성</td>
+<td>2차</td>
+</tr>
+<tr>
+<td>이용정지</td>
+<td>추가 개설 심사는 같은 사업자의 전 계정 이력 확인. 구 자료에 '같은 사업자번호 연계 전 아이디 종료 가능' 문구</td>
+<td>중대 제재는 전이 가능성</td>
+<td>2차(구 자료)</td>
+</tr>
+<tr>
+<td>지식재산권 신고·KC 위반</td>
+<td>미확인</td>
+<td>불명</td>
+<td>미확인</td>
+</tr>
+</tbody>
+</table></div><ul>
+<li>판단: 분리의 보호 효과는 일상 지표(등급·굿서비스·검색 노출)에는 유효할 가능성이 높고, 중대 제재(이용정지·고의적 부당행위·지재권 반복)에는 같은 사업자면 기대하기 어려움</li>
+<li>반대 방향 효과(한 스토어의 이점): 페널티 제재 기준이 '30일 10점 이상 그리고 페널티 비율 40% 이상'[2차]</li>
+<li>구매대행 단독 스토어: 월 25건 중 품절 취소 5건 = 10점, 비율 40% → 주의 단계 진입</li>
+<li>한 스토어(탑로더 월 50건 합산): 같은 10점이어도 비율 약 13% → 미해당</li>
+<li>즉 주문 수가 적은 구매대행을 따로 떼면 페널티 비율 기준에서는 오히려 취약</li>
+</ul><h3>2-2. 고객 신뢰·브랜드</h3><div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>한 스토어에 섞을 때</th>
+<th>근거 수준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>굿서비스 점수</td>
+<td>주문이행(품절·오배송 등 판매자 귀책 비율)·배송품질(결제~발송 소요)·고객만족 3항목, 최근 14일 기준 매일 갱신, 월평균이 등급에 반영. 해외배송 주문이 제외되는지 미확인 → 합산이면 탑로더 지표 하락</td>
+<td>2차·미확인</td>
+</tr>
+<tr>
+<td>검색 노출</td>
+<td>굿서비스 기반 '몰 신뢰도'를 랭킹에 반영 예정이라는 보도(시행 여부 미확인). 스토어 전체 합산으로 보임</td>
+<td>2차·추정</td>
+</tr>
+<tr>
+<td>리뷰·평점</td>
+<td>스토어 평점은 전 상품 합산 표시. 해외배송 지연·품질 불만 리뷰가 탑로더 구매 전환에 영향</td>
+<td>추정</td>
+</tr>
+<tr>
+<td>스토어 평균 배송일 표시</td>
+<td>관련 자료 없음</td>
+<td>미확인</td>
+</tr>
+<tr>
+<td>N배송·오늘출발</td>
+<td>입점 조건이 최근 2주 오늘출발 1,000건 등 → 1단계와 무관</td>
+<td>언론</td>
+</tr>
+<tr>
+<td>브랜드 인상</td>
+<td>'카드 보관용품 전문점'에 키캡·몰드·지그가 섞이면 전문점 인상 약화. 반대로 구매대행 상품에는 '해외직배송' 표시가 자동으로 붙어 구분은 됨</td>
+<td>추정·2차</td>
+</tr>
+</tbody>
+</table></div><ul>
+<li>신규 스토어 특성: 2/1 오픈 직후에는 주문 수가 적어 지표 1건의 비중이 큼 → 오픈 초기에 구매대행을 섞을수록 영향이 큼</li>
+</ul><h3>2-3. 해외 구매대행 전용 요건</h3><div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+<th>스토어 설정과의 관계</th>
+<th>근거 수준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>한 스토어 병행</td>
+<td>국내 위탁·사입 상품과 구매대행 상품을 한 스토어에서 함께 운영 가능</td>
+<td>상품별 출고지·배송비 템플릿으로 구분</td>
+<td>2차</td>
+</tr>
+<tr>
+<td>해외상품 판매권한</td>
+<td>판매자정보 &gt; 상품판매권한 신청 &gt; 해외상품판매 체크·약관 동의. 별도 서류·심사 없음(2024~2025 자료)</td>
+<td>스토어(계정) 단위 신청</td>
+<td>2차</td>
+</tr>
+<tr>
+<td>관세청 업체 부호</td>
+<td>2026년부터 '전자상거래 업체 부호' 등록 필수, 미등록 시 해외판매 권한 회수</td>
+<td>사업자 단위 발급 → 스토어를 나눠도 1회</td>
+<td>2차(Q1-3 조사)</td>
+</tr>
+<tr>
+<td>출고지</td>
+<td>실제 해외 출고지로 등록. 국내 출고지로 등록하고 해외에서 보내면 고의적 부당행위</td>
+<td>상품별</td>
+<td>2차</td>
+</tr>
+<tr>
+<td>구매대행 고지·개인통관고유부호</td>
+<td>상세페이지에 구매대행 명시, 주문 시 부호 수집 설정. '사업자 통관' 미체크</td>
+<td>상품별</td>
+<td>2차</td>
+</tr>
+<tr>
+<td>발송 기한</td>
+<td>일반 상품 결제 후 3영업일. 해외배송 상품 전용 기한·최대 설정 일수 미확인. 발송지연 안내 후 기한 내 발송하면 페널티 없음</td>
+<td>상품별 설정으로 보이나 미확인</td>
+<td>2차·미확인</td>
+</tr>
+<tr>
+<td>반품·교환 배송비</td>
+<td>상품별 입력. 해외 반품비는 실비·사전 고지(전자상거래법)</td>
+<td>상품별</td>
+<td>2차</td>
+</tr>
+<tr>
+<td>상품 등록 한도</td>
+<td>직전 3개월 500만 원 미만 또는 100건 미만 = 1,000개. 판매상품비중 3%(최근 13개월 내 팔린 상품 종류 ÷ 등록 상품 수)</td>
+<td>스토어별인지 사업자별인지 미확인. 계획(150~200개 등록)은 1,000개 한도 안</td>
+<td>2차·언론</td>
+</tr>
+</tbody>
+</table></div><ul>
+<li>판단: 구매대행 요건은 대부분 상품 단위 설정이라 한 스토어에서도 충족 가능. 스토어를 나눠야만 충족되는 요건은 확인되지 않음</li>
+</ul><h3>2-4. 운영 부담 (주 7시간 상한 기준)</h3><div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>스토어 1개</th>
+<th>스토어 2개(같은 사업자)</th>
+<th>사업자 2개</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>판매자센터·톡톡 문의</td>
+<td>1곳</td>
+<td>2곳 확인(통합매니저로 전환)</td>
+<td>계정 2개</td>
+</tr>
+<tr>
+<td>정산</td>
+<td>1건</td>
+<td>스토어별 정산 2건(계좌 공유 여부 미확인)</td>
+<td>계좌·정산 완전 분리</td>
+</tr>
+<tr>
+<td>장부</td>
+<td>업종별 구분 기록(구매대행은 주문별 수수료 산출)</td>
+<td>같음. 스토어별 정산서가 나와 구분은 쉬움</td>
+<td>사업장별 장부 2벌</td>
+</tr>
+<tr>
+<td>광고·리뷰</td>
+<td>한 곳에 누적</td>
+<td>분산. 새 스토어는 리뷰 0·씨앗 등급부터</td>
+<td>분산</td>
+</tr>
+<tr>
+<td>통신판매업 신고</td>
+<td>1건</td>
+<td>1건 + 변경신고(도메인 추가)[추정]</td>
+<td>2건, 등록면허세 2건</td>
+</tr>
+<tr>
+<td>구매안전서비스 이용확인증</td>
+<td>1부</td>
+<td>스토어별 필요 여부 미확인</td>
+<td>사업자별</td>
+</tr>
+<tr>
+<td>관세청 등록</td>
+<td>1건</td>
+<td>1건</td>
+<td>구매대행 사업자만 1건</td>
+</tr>
+<tr>
+<td>부가세·종소세 신고</td>
+<td>부가세 1 + 종소 1</td>
+<td>같음</td>
+<td>부가세 2 + 종소 1</td>
+</tr>
+<tr>
+<td>추가 노동(추정)</td>
+<td>기준</td>
+<td>주 약 20~30분</td>
+<td>주 약 30~40분 + 연 신고 2~3시간</td>
+</tr>
+</tbody>
+</table></div><ul>
+<li>Q1-3 추정상 탑로더 병행 시 구매대행 반자동 월 25건이 이미 주 7시간 한계 → 스토어·사업자를 늘릴 여유가 없음</li>
+</ul><h3>2-5. 세금 (한 사업자에 525101 + 525105)</h3><div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+<th>근거 수준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>업종 추가</td>
+<td>사업자등록 정정 사유. 최초 등록 때 함께 넣는 것도 가능</td>
+<td>2차</td>
+</tr>
+<tr>
+<td>간이 배제 업종</td>
+<td>시행령 제109조 제2항 열거: 광업, 제조업, 도매업·상품중개업, 부동산매매업, 전문직, 전기·가스·수도, 건설업, 전문·과학·기술서비스업, 사업지원·임대서비스업 등. 전자상거래 소매업·해외직구대행업은 문언에 없음</td>
+<td>공식</td>
+</tr>
+<tr>
+<td>525105 분류</td>
+<td>도매 및 소매업 &gt; 소매업 &gt; 무점포 소매업 &gt; 통신판매업 &gt; 해외직구대행업</td>
+<td>2차</td>
+</tr>
+<tr>
+<td>겸영 시 간이</td>
+<td>소매업 계열이라면 간이 가능. 국세청이 '상품중개업'으로 보지 않는다는 명시 해석은 없음. 배제기준 고시(2026-07-01 시행) 본문 미열람</td>
+<td>추정·미확인</td>
+</tr>
+<tr>
+<td>겸영 주의</td>
+<td>간이과세자가 배제 업종을 새로 겸영하면 다음 과세기간부터 간이 배제(시행령 제110조 제4항) → 사업자 대상 도매를 섞지 말 것</td>
+<td>공식</td>
+</tr>
+<tr>
+<td>매출 인식</td>
+<td>단순 구매대행 + 수수료 구분 수령이면 수수료가 공급가액(국세청 2023-03-08 게시물, 사전-2020-법령해석부가-0923, 서면-2022-법규부가-3073)</td>
+<td>공식·공식 요지</td>
+</tr>
+<tr>
+<td>총액 과세 위험</td>
+<td>수수료 근거 자료를 못 내 미송금액 전체가 수수료로 과세된 심판례(조심-2019-서-2411) → 주문별 수수료 산출 내역·해외 결제 증빙 필수</td>
+<td>공식 요지</td>
+</tr>
+<tr>
+<td>간이 납부세액</td>
+<td>업종별로 계산해 합산(법 제63조 제2항). 부가가치율: 소매 15%, 그 밖의 서비스 30%. 구매대행 수수료에 어느 율을 쓰는지 미확인</td>
+<td>공식·미확인</td>
+</tr>
+<tr>
+<td>간이 판정 금액</td>
+<td>구매대행분을 수수료로 보는지 총액으로 보는지 직접 다룬 예규 미확인. 플랫폼이 국세청에 내는 자료는 총액일 가능성 → 차이 소명 필요</td>
+<td>2차·미확인</td>
+</tr>
+<tr>
+<td>규모 점검</td>
+<td>월 25건 상한 규모면 총액으로 봐도 탑로더 매출과 합쳐 1억 400만 원에 크게 못 미침</td>
+<td>추정</td>
+</tr>
+<tr>
+<td>현금영수증</td>
+<td>525105가 의무발행 업종인지 미확인</td>
+<td>미확인</td>
+</tr>
+<tr>
+<td>경비율(525105, 2025 귀속)</td>
+<td>단순 86.0%, 기준 15.6%</td>
+<td>2차</td>
+</tr>
+</tbody>
+</table></div><ul>
+<li>판단: 한 사업자 겸영이 세금 면에서 불리하다는 근거는 찾지 못함. 사업자를 나눠도 간이 판정은 합산이라 차이가 없음. 남는 확인 사항은 '525105를 넣어도 간이 신청이 받아들여지는지' 1건</li>
+</ul><hr /></div><div class="topic" id="f0-s4"><h3 class="tt">3. 시나리오 비교</h3><div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>(가) 사업자 1·스토어 1</th>
+<th>(나) 사업자 1·스토어 2</th>
+<th>(다) 사업자 2·스토어 2</th>
+<th>(라) 1개로 시작 → 조건 충족 시 분리</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>지금 가능한가</td>
+<td>가능</td>
+<td>불가(6개월 + 3개월 800만 원)</td>
+<td>가능(두 번째 사업장 필요)</td>
+<td>가능</td>
+</tr>
+<tr>
+<td>추가 초기 비용</td>
+<td>0원</td>
+<td>0원(요건 충족 후)</td>
+<td>비상주 주소 연 약 24만 원(Q7-2 가정) + 등록면허세 연 2.25만~4.05만 원</td>
+<td>0원</td>
+</tr>
+<tr>
+<td>소요 기간</td>
+<td>없음</td>
+<td>빨라야 2027-07, 현실적으로 2단계 이후</td>
+<td>사업자등록 3~5일 + 통신판매업·관세청 등록 각각</td>
+<td>없음</td>
+</tr>
+<tr>
+<td>탑로더 등급·노출 보호</td>
+<td>약함(굿서비스 합산이면)</td>
+<td>강함[추정]</td>
+<td>강함</td>
+<td>초기 약함 → 분리 후 강함</td>
+</tr>
+<tr>
+<td>중대 제재 전이 차단</td>
+<td>없음</td>
+<td>약함(같은 사업자)</td>
+<td>중간(같은 대표자 연관 판단 가능성 미확인)</td>
+<td>(가)와 같음 → (나)와 같음</td>
+</tr>
+<tr>
+<td>페널티 비율(40%)</td>
+<td>유리(분모 큼)</td>
+<td>구매대행 스토어 불리</td>
+<td>구매대행 스토어 불리</td>
+<td>유리 → 분리 후 불리</td>
+</tr>
+<tr>
+<td>간이과세</td>
+<td>525105 겸영 확인 필요</td>
+<td>같음</td>
+<td>합산 판정·배제 전염. 탑로더 사업자는 525101 단독이라 판정 단순</td>
+<td>(가)와 같음</td>
+</tr>
+<tr>
+<td>신고·행정</td>
+<td>최소</td>
+<td>변경신고 1건 추가</td>
+<td>부가세 2건, 통신판매업 2건, 사업자번호 3개(임대 포함)</td>
+<td>최소 → 변경신고 1건</td>
+</tr>
+<tr>
+<td>주 노동</td>
+<td>기준</td>
+<td>기준 + 약 20~30분</td>
+<td>기준 + 약 30~40분, 연 신고 2~3시간 추가</td>
+<td>기준 → + 약 20~30분</td>
+</tr>
+<tr>
+<td>11번가 병행 판매</td>
+<td>한 유형만</td>
+<td>한 유형만</td>
+<td>국내·글로벌 각각 가능</td>
+<td>한 유형만</td>
+</tr>
+<tr>
+<td>되돌리기</td>
+<td>구매대행 상품만 내리면 됨</td>
+<td>스토어 1개 휴면</td>
+<td>폐업 신고·주소 계약 해지</td>
+<td>쉬움</td>
+</tr>
+<tr>
+<td>원칙 적합(리스크·노동·비용)</td>
+<td>비용·노동 최소, 리스크는 미확인 1건에 좌우</td>
+<td>지금 불가</td>
+<td>비용·노동 원칙과 충돌</td>
+<td>가장 균형</td>
+</tr>
+</tbody>
+</table></div><hr /></div><div class="topic" id="f0-s5"><h3 class="tt">4. 추천</h3><h3>4-1. 추천안: (라) 한 사업자·스토어 1개로 시작, 조건 충족 시 같은 사업자로 스토어 추가</h3><ul>
+<li>사업자등록은 1개로. 스토어 분리 목적의 두 번째 사업자등록은 하지 않음</li>
+<li>구매대행 상품을 스마트스토어에 공개하는 시점은 확인 결과(U1)로 분기</li>
+</ul><div class="tw"><table>
+<thead>
+<tr>
+<th>확인 결과</th>
+<th>실행</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>해외배송 주문이 굿서비스·페널티 산정에서 제외되거나 별도 기준</td>
+<td>한 스토어에 병행. 탑로더 오픈(2/1) 후 지표가 쌓인 뒤 구매대행 공개</td>
+</tr>
+<tr>
+<td>합산됨</td>
+<td>탑로더 스토어에는 구매대행을 올리지 않음. 구매대행 시험은 탑로더를 팔지 않는 마켓(11번가 글로벌 셀러 또는 G마켓·옥션)에서 진행하거나 3/8주로 미룸</td>
+</tr>
+<tr>
+<td>확인 불가(답변 모호)</td>
+<td>합산으로 간주하고 위 행을 따름</td>
+</tr>
+</tbody>
+</table></div><ul>
+<li>분리 전환 조건(모두 충족 시 같은 사업자로 스토어 추가 신청)
+  1. 추가 스토어 요건 충족: 가입 6개월, 최근 3개월 매출 800만 원, 구매만족 4.5, 이용정지 이력 없음
+  2. 구매대행 주문이 월 25건 수준으로 3개월 이어져 단독 스토어로도 페널티 비율 40%를 넘지 않을 주문 수가 됨
+  3. 구매대행 주문으로 탑로더 스토어의 굿서비스 점수·등급이 실제로 내려간 것이 확인됨(또는 구매대행발 페널티가 30일 5점 이상 2회)</li>
+</ul><h3>4-2. 이유</h3><div class="locked" data-iv="o6xj4eOt7GKSVWLm" data-ct="u0C//JQDjMYulW9Cewe8hIRsHLrCPlPvR/gQrXSOMm8sjFCdkUNJR0GhuNPNSWnlRLWr2xtwk0bD/HTarliuCtA1bS8rbMO6uvRDnRHTNIdkf+gcO0qVWunkV0jYClDIxqHXmA/qp/3SHaSW97anecn7XrFA7sOOIOnIevxoLhxJICmve95BrHpZSbCAKLIIHuzb0qK9Es+gWaKtWLZonWAPGNXIuQ4U4PLtiq3Wze58N/6UMohQxFAIAhcyYa0G6KtltFAa7LarLzZYIoYK/xIgPBfAm0uoyIJxGfSPI5OSSf7kzrrRwEctybe0yQ9o6X4jWAuYmJ1+WG7PaW/r4LCiW28Yeg2MVEmQtpqrLEo/iThRuzj0uPViBYnQwqrotcN46BLmMDbgZzaBmKqekNcN8X4X+bwaD1N450scCGtK5t10iQ1H2R8I1fMPC3v1y2PPWz10aT6LoHw+0FOQZK/nrdhwgKdW+bP7/+MhHcyZzYXO7V+t1Te3IvoqTewm0ijvmOnW6wJRxz17LL8o5AHXElbNRqzG1KaokRlVucQdOq6HE3YooKZTi6+hH45QU/S+zN8cn+KARNx0fW8E6xL99RKFIHLF4iSOZvuA15jJpvmeosfd8aRvTIqQQrcfWyrA8jVJ1s7aqmi/zg5qAe3ab1jT/Z8VeFOphD8twHY0I7bfmVWQUkvFFU0A7hyE7beX6mJTf/5aLwcTOt3PEgmXBCqr8orUSCCqRoDq5Y5+I/92h83s25fDxI0lL7VMItVgrslCEWhb7btjd87xJRZfbhicX2AvK5S3AiB6wezlQVas9bLfPysNnf/NKCmGz2QD7dc5nshE1PMcdcTmA4wk11aobfNCbbMYUbsQR0j0W7QdfYwqGnNpkMA+2LOaOnCRkvTIRc8NgVL/lgQfddvxZJqmwsyN6nnsqj6I5W1PQ5zLCfIQNiRzkDpfRKY6Z+aP1BPoR44fYH/l32/AEmTlviUZSpHvYB4fFIk8BZqJStJJlIn8dvEU5B7ZRxv/vYea7frmWP7ngnP1eNR7XBjs8ad4TcPgATni62sH33RqUg7matXicoYrB8OwJyAKpdLEL1oI/+XiPvRH+iEwJ6kSAKYJHigxV75OQ4YtL35d/asuHBnKu8NXf+uFYAGxkx1JTjnoCfm+d6Lq0l5IuEoioyEWeAKTwyb5zO2HWW2cqh77A002VIg="><span class="lk-label">보호된 내용 (개인·영업정보) — 상단에서 비밀번호 입력 시 표시</span></div><h3>4-3. 반대 근거 (스파링)</h3><div class="tw"><table>
+<thead>
+<tr>
+<th>반대 논점</th>
+<th>내용</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>신규 스토어의 지표 민감도</td>
+<td>오픈 직후 주문 수십 건 수준에서 구매대행 품절 취소·장기 배송 몇 건이 등급·노출을 좌우. 탑로더는 본업, 구매대행은 시험인데 시험이 본업을 훼손하는 구조</td>
+<td>U1 확인 전에는 섞지 않음. 섞더라도 탑로더 지표가 쌓인 뒤</td>
+</tr>
+<tr>
+<td>네이버 근거가 전부 2차</td>
+<td>추가 스토어 요건·한 스토어 병행 가능 여부조차 공식 확인 못 함. 자료 일부는 '1사업자 1스토어'라고 서술</td>
+<td>가입 직후 판매자센터 도움말에서 직접 확인(5-2)</td>
+</tr>
+<tr>
+<td>브랜드 희석</td>
+<td>카드 보관용품 전문점에 키캡·몰드가 섞이면 재구매·찜 고객에게 혼란</td>
+<td>스토어명을 품목에 묶지 않은 이름으로 정하거나, 구매대행은 타 마켓으로</td>
+</tr>
+<tr>
+<td>조기 진입 의향과 충돌</td>
+<td>사용자는 구매대행 조기 진입을 원함(Q1-3 W1~W5 대기). 추천안은 확인 결과에 따라 3월로 밀릴 수 있음</td>
+<td>업종 추가·관세청 등록 등 준비는 미리 진행, 상품 공개만 조건부. 조기 진입을 우선하면 타 마켓 시험이 가장 빠른 격리 방법</td>
+</tr>
+<tr>
+<td>(다)가 맞는 경우</td>
+<td>구매대행을 장기 주력으로 키울 계획이 확실하고, 11번가에서 국내·해외를 모두 팔 계획이며, 비상주 주소를 어차피 계약한다면 (다)의 추가 비용은 작아짐</td>
+<td>시험 결과(4주·월 25건)로 판단한 뒤 결정해도 늦지 않음. 사업자 추가 등록은 언제든 가능</td>
+</tr>
+<tr>
+<td>타 마켓 시험의 한계</td>
+<td>채널이 늘어 학습·관리 노동 증가. 11번가는 글로벌 유형으로 가입하면 이후 국내 상품 판매에 제약(유형 전환 1회)</td>
+<td>탑로더의 11번가 판매 계획이 없을 때만 선택</td>
+</tr>
+</tbody>
+</table></div><hr /></div><div class="topic" id="f0-s6"><h3 class="tt">5. 12/14 사업자등록 전에 정할 것·확인할 것</h3><h3>5-1. 사용자 결정</h3><ul>
+<li>2026-12-08 사용자 답: S1~S4 모두 추천안 확정</li>
+</ul><div class="tw"><table>
+<thead>
+<tr>
+<th>No.</th>
+<th>결정</th>
+<th>선택지</th>
+<th>추천</th>
+<th>기한</th>
+<th>상태(12/08)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>사업자 수</td>
+<td>(a) 1개 / (b) 2개</td>
+<td>(a)</td>
+<td>12/13</td>
+<td>✅ 확정: 사업자 1개·스토어 1개로 시작((라)안, 조건 충족 시 같은 사업자로 스토어 추가)</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>525105를 12/14 등록에 함께 넣을지</td>
+<td>(a) 함께 / (b) 탑로더 오픈 후 정정으로 추가</td>
+<td>126 확인 결과 간이 영향 없으면 (a), 답이 불명확하면 (b) — 간이 판정을 525101 단독으로 먼저 확정</td>
+<td>12/13</td>
+<td>✅ 방침 확정(추천대로) / ⏳ 126 확인(C1) 결과 대기</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>구매대행 상품의 스마트스토어 공개 시점</td>
+<td>(a) 1월 중순 / (b) 탑로더 오픈 후 지표 확인 뒤(3/8주 전후) / (c) U1 확인 결과에 따름</td>
+<td>(c)</td>
+<td>가입 후 확인 시</td>
+<td>✅ 방침 확정: U1 확인 결과에 따름 / ⏳ 판매자센터 확인(C4) 대기</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>구매대행을 올릴 채널</td>
+<td>(a) 스마트스토어 한 스토어 / (b) 타 마켓(11번가 글로벌·G마켓) / (c) 둘 다</td>
+<td>U1이 '합산'이면 (b)</td>
+<td>S3과 함께</td>
+<td>✅ 방침 확정: 합산이면 타 마켓에서 시험 / ⏳ S3과 함께</td>
+</tr>
+</tbody>
+</table></div><h3>5-2. 사용자가 직접 확인할 것</h3><div class="tw"><table>
+<thead>
+<tr>
+<th>No.</th>
+<th>확인처</th>
+<th>질문</th>
+<th>영향</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1</td>
+<td>국세상담센터 126 또는 관할 세무서</td>
+<td>전자상거래 소매업(525101)에 해외직구대행업(525105)을 함께 넣어도 간이과세 신청이 가능한지, 배제 업종(상품중개업) 해당 여부</td>
+<td>S2</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>같은 곳</td>
+<td>구매대행의 간이과세 판정 금액(1억 400만 원·4,800만 원)이 수수료 기준인지 고객 결제 총액 기준인지, 적용 부가가치율(소매 15% / 서비스 30%)</td>
+<td>세금 계산</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>같은 곳</td>
+<td>525105의 현금영수증 의무발행 여부</td>
+<td>운영</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>스마트스토어 판매자센터(가입 후 도움말·1:1 문의)</td>
+<td>해외배송 상품 주문이 굿서비스 점수(주문이행·배송품질)와 판매관리 페널티 산정에 포함되는지, 해외배송 상품의 발송 기한 설정 범위</td>
+<td>S3·S4</td>
+</tr>
+<tr>
+<td>C5</td>
+<td>같은 곳</td>
+<td>스토어 추가 현행 요건(6개월·800만 원·4.5점), 판매관리 페널티·이용정지가 스토어 단위인지 사업자 단위인지</td>
+<td>분리 전환 조건</td>
+</tr>
+<tr>
+<td>C6</td>
+<td>같은 곳</td>
+<td>한 스토어에서 국내 출고 상품과 해외 구매대행 상품 병행 등록 가능 여부, 구매대행 사업자 정보 등록 절차</td>
+<td>(가)·(라) 성립</td>
+</tr>
+<tr>
+<td>C7</td>
+<td>관세청 고객지원센터 125</td>
+<td>전자상거래업체 부호가 사업자 단위인지, 등록 소요 기간</td>
+<td>일정</td>
+</tr>
+<tr>
+<td>C8</td>
+<td>쿠팡 Wing(가입 후 도움말)</td>
+<td>구매대행 상품 등록 요건, 주문이행 점수에 해외배송 주문 포함 여부</td>
+<td>쿠팡에는 구매대행 미등록 추천</td>
+</tr>
+</tbody>
+</table></div><ul>
+<li>C1~C3은 12/13까지, C4~C6은 스마트스토어 가입(12/28~1/3 예정) 직후, C7은 사업자등록 직후</li>
+</ul><hr /></div><div class="topic" id="f0-s7"><h3 class="tt">6. 미확인 목록</h3><div class="tw"><table>
+<thead>
+<tr>
+<th>No.</th>
+<th>항목</th>
+<th>확인 방법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U1</td>
+<td>굿서비스 점수·판매관리 페널티에서 해외배송 주문 제외 여부</td>
+<td>C4</td>
+</tr>
+<tr>
+<td>U2</td>
+<td>판매관리 페널티·이용정지·지재권·KC 제재의 적용 단위(스토어/사업자)</td>
+<td>C5</td>
+</tr>
+<tr>
+<td>U3</td>
+<td>스토어 추가 현행 요건·추가 이력 제한의 의미·정산 계좌 공유</td>
+<td>C5</td>
+</tr>
+<tr>
+<td>U4</td>
+<td>525105 겸영 시 간이과세 적용 여부(배제기준 고시 본문)</td>
+<td>C1</td>
+</tr>
+<tr>
+<td>U5</td>
+<td>간이 판정 금액·부가가치율·현금영수증</td>
+<td>C2·C3</td>
+</tr>
+<tr>
+<td>U6</td>
+<td>같은 대표자의 다른 사업자 스토어로 제재가 전이되는지, '중복운영' 판단 기준</td>
+<td>판매자센터 약관</td>
+</tr>
+<tr>
+<td>U7</td>
+<td>상품 등록 한도 1,000개가 스토어별인지 사업자별인지</td>
+<td>판매자센터</td>
+</tr>
+<tr>
+<td>U8</td>
+<td>쿠팡 같은 사업자 다계정 가부·구매대행 요건</td>
+<td>C8</td>
+</tr>
+</tbody>
+</table></div><hr /></div><div class="topic" id="f0-s8"><h3 class="tt">7. 조사 한계</h3><ul>
+<li>네이버 판매자 도움말·공지·약관·안전거래 가이드는 자동 열람 차단 → 네이버 항목은 블로그·언론·공지 전재본 기준. 2차 자료 다수가 '도움말 발췌'라고 밝히나 원문 대조 못 함</li>
+<li>예규·심판례는 국세법령정보시스템 검색 화면의 요지까지만 확인, 전문 미열람</li>
+<li>11번가·G마켓 공식 FAQ는 게시일 표기가 없어 최신성은 열람일(2026-12-08) 기준. 11번가는 FAQ와 2023년 셀러존 글이 상반</li>
+<li>노동 시간·비용 일부는 Q1-3·Q7-2·Q8 수치를 준용한 추정</li>
+<li>네이버 정책은 2025-12(등급 개편)·2026-06(상품 한도)처럼 자주 바뀜 → 가입 시점에 재확인 필요</li>
+<li>로드맵·다른 퀘스트 폴더·노션 로드맵/진행표는 수정하지 않음</li>
+</ul><hr /></div><div class="topic" id="f0-s9"><h3 class="tt">8. 산출물</h3><div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>보고서</td>
+<td><code>스토어분리검토_보고서_261208.md</code></td>
+</tr>
+<tr>
+<td>출처</td>
+<td><code>출처_261208.md</code></td>
+</tr>
+</tbody>
+</table></div></div></section><section class="file" id="f1"><h2>Q7-11 스토어 단일 vs 분리 검토 — 출처</h2><p class="sub">원본 <code>Q7-11_스토어분리검토\출처_261208.md</code> · 수정 12/08 00:32</p><div class="topic" id="f1-s0"><h3 class="tt">개요</h3><ul>
+<li>확인일: 2026-12-08 (전 항목 동일)</li>
+<li>조사 방법: 공개 페이지 열람·검색만. 가입·로그인·문의·결제·다운로드 없음</li>
+<li>수준 표기: [공식] 직접 열람 / [공식 요지] 검색 화면 요지만 / [2차] 블로그·언론·공지 전재본 / [검색 요약] 검색 결과 요약문만 확인</li>
+<li>접근 차단(열람 실패): help.sell.smartstore.naver.com, sell.smartstore.naver.com, safety.smartstore.naver.com, apicenter.commerce.naver.com, blog.naver.com → 네이버 공식 직접 확인 0건</li>
+<li>법·세금 내용은 공개 자료 요약이며 자문이 아님</li>
+</ul></div><div class="topic" id="f1-s1"><h3 class="tt">1. 네이버 스마트스토어 — 스토어 추가(복수 스토어)</h3><div class="tw"><table>
+<thead>
+<tr>
+<th>No.</th>
+<th>내용</th>
+<th>수준</th>
+<th>자료 날짜</th>
+<th>URL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N1</td>
+<td>추가 요건(6개월·3개월 800만 원·구매만족 4.5·이용정지 없음), 최대 3개, 다른 상품군(소카테고리), 신청 자격·경로</td>
+<td>2차('도움말 발췌 정리')</td>
+<td>2025-04-07</td>
+<td>https://naseller.com/openmarket/5220</td>
+</tr>
+<tr>
+<td>N2</td>
+<td>같은 요건, 매출은 구매확정 기준·신청 월 제외, 신청 경로</td>
+<td>2차</td>
+<td>2025-01-02</td>
+<td>https://gruuz.com/ko-kr/how-to-open-additional-smartstore/</td>
+</tr>
+<tr>
+<td>N3</td>
+<td>같은 요건, 배송비·취소 제외, 3번째 스토어 개설 경험, 추가 이력 제한 언급</td>
+<td>2차</td>
+<td>2026-04-05</td>
+<td>https://hmstory.net/9445/smartstore-3-stores-naver/</td>
+</tr>
+<tr>
+<td>N4</td>
+<td>구 기준(매출 500만 원·만족도 85%·최대 4개), 같은 사업자 전 아이디 종료 가능 문구</td>
+<td>2차(구 자료, 검색 요약)</td>
+<td>스토어팜 시절</td>
+<td>https://www.i-boss.co.kr/ab-6141-49674</td>
+</tr>
+<tr>
+<td>N5</td>
+<td>톡톡 상담으로 추가 요청, 심사 1~2일</td>
+<td>2차</td>
+<td>2022-12-02</td>
+<td>https://www.wooruru.com/635</td>
+</tr>
+<tr>
+<td>N6</td>
+<td>'1사업자번호 = 1스토어 원칙', 중복운영 경고(IP·주소·상품 유사)</td>
+<td>2차</td>
+<td>2025-05-23</td>
+<td>https://www.storeartmagazine.com/news/articleView.html?idxno=584</td>
+</tr>
+<tr>
+<td>N7</td>
+<td>같은 취지(별도 사업자등록 대안)</td>
+<td>2차</td>
+<td>날짜 없음</td>
+<td>https://planning-s.kr/tips/?bmode=view&amp;idx=163084329</td>
+</tr>
+</tbody>
+</table></div></div><div class="topic" id="f1-s2"><h3 class="tt">2. 네이버 스마트스토어 — 페널티·등급·굿서비스</h3><div class="tw"><table>
+<thead>
+<tr>
+<th>No.</th>
+<th>내용</th>
+<th>수준</th>
+<th>자료 날짜</th>
+<th>URL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N8</td>
+<td>판매관리 페널티 점수표, 고의적 부당행위 '판매자 단위' 누적</td>
+<td>2차</td>
+<td>2024-07-04</td>
+<td>https://www.sellerking.io/blog/스마트스토어-패널티-점수-관리하기-23449</td>
+</tr>
+<tr>
+<td>N9</td>
+<td>구매대행 셀러 페널티 가이드, 발송지연 안내 후 기한 내 발송 시 페널티 없음</td>
+<td>2차</td>
+<td>2025-02-28</td>
+<td>https://blog.refundy.co/구매대행-셀러를-위한-스마트스토어-패널티-완벽-가이드-안전하게-판매하는-방법-45397</td>
+</tr>
+<tr>
+<td>N10</td>
+<td>단계 제재(30일 10점·비율 40%, 주의·경고·이용제한)</td>
+<td>2차</td>
+<td>2025-02-21</td>
+<td>https://www.windly.cc/blog/smartstore-penalty-management</td>
+</tr>
+<tr>
+<td>N11</td>
+<td>등급 개편(2025-12-02, 1개월 집계·굿서비스 반영) 공지 전재</td>
+<td>2차</td>
+<td>2025-11-13</td>
+<td>https://sellernow.co.kr/post/504124</td>
+</tr>
+<tr>
+<td>N12</td>
+<td>등급 개편 보도</td>
+<td>2차(언론)</td>
+<td>2025-11-04</td>
+<td>https://www.etnews.com/20251104000281</td>
+</tr>
+<tr>
+<td>N13</td>
+<td>등급별 월 판매금액 기준</td>
+<td>2차</td>
+<td>2025-11-05</td>
+<td>https://www.sellerking.io/blog/smartstore-seller-grade-criteria-update</td>
+</tr>
+<tr>
+<td>N14</td>
+<td>등급별 굿서비스 점수 기준, 배송품질 '발송 70 + 배송 30'(단독 수치)</td>
+<td>2차</td>
+<td>날짜 미확인</td>
+<td>https://online-financer.com/스마트스토어-판매자-등급/</td>
+</tr>
+<tr>
+<td>N15</td>
+<td>굿서비스 배송품질 산정, 몰 신뢰도 랭킹 반영 예정</td>
+<td>2차(단일 출처)</td>
+<td>2026-08-04</td>
+<td>https://windly.cc/blog/naver-smartstore-goodservice-ranking</td>
+</tr>
+<tr>
+<td>N16</td>
+<td>N판매자배송 입점 조건(2026-05-14 시행)</td>
+<td>2차(언론)</td>
+<td>2026-05-14</td>
+<td>https://www.etnews.com/20260514000208</td>
+</tr>
+</tbody>
+</table></div></div><div class="topic" id="f1-s3"><h3 class="tt">3. 네이버 스마트스토어 — 해외상품(구매대행)</h3><div class="tw"><table>
+<thead>
+<tr>
+<th>No.</th>
+<th>내용</th>
+<th>수준</th>
+<th>자료 날짜</th>
+<th>URL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N17</td>
+<td>구매대행·국내 위탁 한 스토어 병행 가능, 구매대행 사업자 정보 등록</td>
+<td>2차</td>
+<td>2025-05-16</td>
+<td>https://www.storeartmagazine.com/news/articleView.html?idxno=518</td>
+</tr>
+<tr>
+<td>N18</td>
+<td>해외상품 판매권한 신청 절차, 출고지·배송비 템플릿</td>
+<td>2차</td>
+<td>2024-05-24</td>
+<td>https://www.onch3.co.kr/bbs_view.php?num=13&amp;vnum=15562</td>
+</tr>
+<tr>
+<td>N19</td>
+<td>해외상품 판매 설정, '해외직배송 상품' 자동 표시</td>
+<td>2차</td>
+<td>2025-04-08</td>
+<td>https://naseller.com/global2/5227</td>
+</tr>
+<tr>
+<td>N20</td>
+<td>개인통관고유부호 요청 여부 설정</td>
+<td>2차(검색 요약)</td>
+<td>날짜 미확인</td>
+<td>https://help.shopling.co.kr/?no=A01200</td>
+</tr>
+<tr>
+<td>N21</td>
+<td>필수 표기(원산지·모델명·KC·AS)</td>
+<td>2차</td>
+<td>날짜 미확인</td>
+<td>https://tokki-ai.com/blog/overseas-purchase-agent-5-must-fields</td>
+</tr>
+<tr>
+<td>N22</td>
+<td>상품 등록 한도 개편(2026-06-02), 판매상품비중 3%</td>
+<td>2차(언론)</td>
+<td>2026-04-09</td>
+<td>https://www.etnews.com/20260409000350</td>
+</tr>
+<tr>
+<td>N23</td>
+<td>같은 내용</td>
+<td>2차(언론)</td>
+<td>2026-04-27</td>
+<td>https://www.sedaily.com/article/20037664</td>
+</tr>
+<tr>
+<td>N24</td>
+<td>한도 계산·초과 처리</td>
+<td>2차</td>
+<td>2026-04-13</td>
+<td>https://www.onch3.co.kr/bbs_view.php?num=13&amp;vnum=15987</td>
+</tr>
+<tr>
+<td>N25</td>
+<td>업체 부호 필수·출고지 정책·수수료 등</td>
+<td>2차</td>
+<td>Q1-3 조사(2026-12-07)</td>
+<td>Q1-3 <code>_작업메모_법세금_261207.md</code> 10번 항목의 출처 목록</td>
+</tr>
+</tbody>
+</table></div></div><div class="topic" id="f1-s4"><h3 class="tt">4. 타 오픈마켓</h3><div class="tw"><table>
+<thead>
+<tr>
+<th>No.</th>
+<th>내용</th>
+<th>수준</th>
+<th>자료 날짜</th>
+<th>URL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1</td>
+<td>11번가 복수 아이디(최대 3개·조건), 글로벌 셀러, 한 사업자번호 국내·해외 동시 판매 불가, 통관부호 자동 수집</td>
+<td>공식(FAQ)</td>
+<td>게시일 없음</td>
+<td>https://cs.11st.co.kr/page/seller</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>11번가 '사업자·글로벌 판매회원 병행 가능'(M1과 상반)</td>
+<td>공식(셀러존)</td>
+<td>2023-07-13</td>
+<td>https://seller.11st.co.kr/front/getTPostBoard?unityBrdNo=43&amp;brdInfoNo=189313752</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>11번가 전자상거래업자부호 필수(2026-10-01) 공지 전재</td>
+<td>2차</td>
+<td>2026-09-03</td>
+<td>https://sellernow.co.kr/post/507974</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>ESM 판매아이디 추가 요건·한도</td>
+<td>공식</td>
+<td>게시일 없음</td>
+<td>https://cs.esmplus.com/cs/content/182 , https://cs.esmplus.com/cs/content/180</td>
+</tr>
+<tr>
+<td>M5</td>
+<td>ESM 마스터아이디 연동</td>
+<td>공식</td>
+<td>게시일 없음</td>
+<td>https://cs.esmplus.com/cs/content/11 , https://cs.esmplus.com/cs/content/12</td>
+</tr>
+<tr>
+<td>M6</td>
+<td>ESM 해외직구 판매 권한·해외발송</td>
+<td>공식</td>
+<td>게시일 없음</td>
+<td>https://cs.esmplus.com/cs/content/415</td>
+</tr>
+<tr>
+<td>M7</td>
+<td>ESM 중복등록 사업자번호 기준 제재</td>
+<td>공식</td>
+<td>게시일 없음</td>
+<td>https://cs.esmplus.com/cs/content/272 , https://cs.esmplus.com/cs/content/63</td>
+</tr>
+<tr>
+<td>M8</td>
+<td>G마켓 가입 유형(해외직구 판매회원)</td>
+<td>2차</td>
+<td>2024-12-19</td>
+<td>https://windly.cc/blog/gmarket-esm-plus-signup</td>
+</tr>
+<tr>
+<td>M9</td>
+<td>쿠팡 입점 사업자번호 기준</td>
+<td>공식</td>
+<td>게시일 없음</td>
+<td>https://marketplace.coupang.com/faq</td>
+</tr>
+<tr>
+<td>M10</td>
+<td>쿠팡 주문이행 점수 90점 미만 노출 정지(2026-11-26)</td>
+<td>공식</td>
+<td>2026-11</td>
+<td>https://marketplace.coupang.com/information-center/marketplace3p-notice-order-fulfillment</td>
+</tr>
+<tr>
+<td>M11</td>
+<td>쿠팡 구매대행 설정</td>
+<td>2차(오래됨)</td>
+<td>2019-07-29</td>
+<td>https://tnhands.com/bbs/board.php?bo_table=notice&amp;wr_id=14</td>
+</tr>
+<tr>
+<td>M12</td>
+<td>쿠팡 구매대행 출고지·반품지</td>
+<td>2차</td>
+<td>날짜 없음</td>
+<td>https://delivery-agency.windly.cc/87b11832-e1b6-4ceb-8a03-45f8428a64e7</td>
+</tr>
+<tr>
+<td>M13</td>
+<td>쿠팡 구매대행 화장품 공지 전재</td>
+<td>2차</td>
+<td>2026-10-20</td>
+<td>https://sellernow.co.kr/post/508248</td>
+</tr>
+<tr>
+<td>M14</td>
+<td>쿠팡 연관 계정 정지 사례</td>
+<td>2차</td>
+<td>날짜 미표기</td>
+<td>https://www.lawtalk.co.kr/posts/168353</td>
+</tr>
+<tr>
+<td>M15</td>
+<td>롯데온 해외직구 권한</td>
+<td>2차</td>
+<td>2025-08-01</td>
+<td>https://www.windly.cc/blog/lotteon-onboarding-guide</td>
+</tr>
+<tr>
+<td>M16</td>
+<td>롯데온 업체 부호 미등록 시 권한 회수 공지 전재</td>
+<td>2차</td>
+<td>2026-07-06</td>
+<td>https://sellernow.co.kr/post/507562</td>
+</tr>
+<tr>
+<td>M17</td>
+<td>톡스토어 입점 자격·그룹</td>
+<td>공식</td>
+<td>수정일 미표기</td>
+<td>https://kakaobusiness.gitbook.io/main/tool/talkstore/start</td>
+</tr>
+</tbody>
+</table></div></div><div class="topic" id="f1-s5"><h3 class="tt">5. 사업자등록·부가가치세·소득세</h3><div class="locked" data-iv="hez8TlRpSx11v/i1" data-ct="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"><span class="lk-label">보호된 내용 (개인·영업정보) — 상단에서 비밀번호 입력 시 표시</span></div></div><div class="topic" id="f1-s6"><h3 class="tt">6. 통신판매업·관세청 등록</h3><div class="tw"><table>
+<thead>
+<tr>
+<th>No.</th>
+<th>내용</th>
+<th>수준</th>
+<th>자료 날짜</th>
+<th>URL·조문</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>통신판매업 신고 사항(도메인 포함)·변경신고 15일</td>
+<td>공식</td>
+<td>시행 2026-07-21 본</td>
+<td>전자상거래법 제12조, 시행령 제13조·제16조 https://www.law.go.kr/법령/전자상거래등에서의소비자보호에관한법률/제12조</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>등록면허세·구매안전서비스 이용확인증 안내</td>
+<td>공식(지자체)</td>
+<td>2026-03-09</td>
+<td>https://www.gangnam.go.kr/board/B_000060/1071199/view.do , https://www.gangnam.go.kr/board/B_000060/1071200/view.do</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>통신판매업 신고 면제 기준</td>
+<td>공식(지자체)</td>
+<td>날짜 미확인</td>
+<td>https://news.seoul.go.kr/economy/archives/95</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>관세법 제222조 제1항 제7호 삭제, 제254조 전자상거래업자 등록(유효 3년), 시행령 제258조 등록 요건</td>
+<td>공식</td>
+<td>현행</td>
+<td>https://www.law.go.kr/법령/관세법/제254조 , https://www.law.go.kr/법령/관세법시행령/제258조</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>전자상거래 통관플랫폼 개통 보도자료</td>
+<td>공식</td>
+<td>2026-10-26</td>
+<td>https://m.korea.kr/briefing/pressReleaseView.do?newsId=156786528</td>
+</tr>
+<tr>
+<td>R6</td>
+<td>전자상거래업자 등록 '의무' 보도(조문의 조건부 표현과 충돌)</td>
+<td>2차(언론)</td>
+<td>2026-05-28</td>
+<td>https://www.taxtimes.co.kr/news/article.html?no=275305</td>
+</tr>
+</tbody>
+</table></div></div><div class="topic" id="f1-s7"><h3 class="tt">7. 내부 자료(읽기만)</h3><div class="locked" data-iv="kSHe2jB/zstqx8me" data-ct="14C8mZoJSNnVAZZ4rV9qVoCTfNY0b8IE8n0S7AWG/l35bgmhtWW3us1E/ZynvFPEfgc2LV8ooNIxt4gEYSs3XTExlnXe5kSzM5SFWlVP7diQbZGarYlkE5RtEGr3+uqXwVyhwU407dSEMO2RUBXy2PcoWiTC6ZGHF5v4JgZTR7lVR2cvFi5euNPRL0gaCyi2VEeXINdxcX4ERlzo3F8hRrS84WC41HfDGzppkZIoRrm9pRPFuVhqNyXqSV8y64kCwqmWJUI6gaucqEsZPMQOXD0bT5LnRI7meeusZ1T8fWzSNvghh6np8geL0PfNEim+yvpMbANG8CFZdNSs4oqeUHc9hbdOW6gzwV+n39ed/Jlpg09luzd6Z5KoW4ULZCDm3VaIloI/6mmib9Uh/7X6cPaOZosXomnHmSetc17Ejv3/zPt33+ThddjdwR2x6WRLcAWPf8Z7NjpCCb3ZWTSbHO5WamglYuRqaiBGGR9y1YPlZ++Vi2IKBWq8H4cyNwzMkJ6vmeI8KaxiWOltV78obDlyRgPyLQ5EOnrE2DW7kiXjubzMcjLXP0I+rRpT/3BIoCJ7aJeC3KBkts6BsdW8GfYCEerifxQFDtb5R6I0jNvxqawoXg4hLQhswAfQF4HV5GKv5Zg4E/nb+fGBPvoCMp9ptGgVspvcMNXmUjpYKnjsqR5iyCI5Bx6rYRDf1gROrAgRqndKAsZ4CknZJV338SI3eds6ODEdojmcv508N7BP4VNXh2Jrpe17b+U47TTDd7pRWxsB1gi6L+cwFpfZOIQCJ9L6W6mxi0rlyRx7EycTLmPTX6fl6WWLWcs1wdkC2VrvrGgGQnsh6lWfLdRX8ZKCHEY8P5Lv6GbRDCeVxzA682iI6wOmhGQwLAKolWyEGUIzEo9vbPVPK6nBUemd5A6ePjTMFQrshfYMzsFux/+mLnhTXHIeaVpcNaLzpSEca2msAZiLCZMHKa8FQf5skHCA9XUSTNaqKG0czpfUCHNYbh6ZuxSXvkYYeymgV5Brj/ZCUvOEjS/tQUjNijgZsq3jBhUPsqBm3PRvOs+pnXiuUDDEt8NEr12dg0X5BrrFWtDA8T1gTeNl32l2xqWNg101RaRw/D7WukROXYuDrZpGFfkWgVXEYuAhEMMYPUhhkkBuaZKJ9ctTEkdNuDa83/rjB+DCNAJe0B5uQYkgSOBojuBStgkH4ToR/gaBbDH+anFwD7hgwzZ2mIM7RtYJGJkzhmBEEKAgGFY8Cs0BqCk="><span class="lk-label">보호된 내용 (개인·영업정보) — 상단에서 비밀번호 입력 시 표시</span></div></div><div class="topic" id="f1-s8"><h3 class="tt">8. 자료 충돌·미확인 정리</h3><div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>스토어 추가 제도</td>
+<td>N1~N3(제도 있음, 요건 일치) vs N6·N7('1사업자 1스토어', 제도 미언급) → 보고서는 N1~N3 채택</td>
+</tr>
+<tr>
+<td>추가 신청 경로</td>
+<td>N1·N2(정보변경 신청 메뉴) vs N5(톡톡 상담, 2022)</td>
+</tr>
+<tr>
+<td>11번가 병행</td>
+<td>M1(불가, FAQ) vs M2(가능, 2023 셀러존) → 보고서는 M1 채택, FAQ 게시일 없음</td>
+</tr>
+<tr>
+<td>굿서비스 배송품질 산식</td>
+<td>N15(결제~발송 시간) vs N14(발송 70 + 배송 30)</td>
+</tr>
+<tr>
+<td>관세청 등록 성격</td>
+<td>R4(조문: 적용받으려는 경우 등록) vs R6(의무 등록 보도)</td>
+</tr>
+<tr>
+<td>미확인</td>
+<td>보고서 6장 U1~U8</td>
+</tr>
+</tbody>
+</table></div></div></section></div></div></main><footer>마지막 원본 변경 2026-12-13 23:26 · 로컬 MD 기준 자동 생성 · 엑셀·노션은 별도 원본</footer></body></html>
