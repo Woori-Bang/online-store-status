@@ -53,7 +53,7 @@ img{max-width:100%;border-radius:8px}
 footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 @media (max-width:860px){.layout{grid-template-columns:1fr}nav.toc{position:static;max-height:none}}
 </style><script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad:true,theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});window.mermaid=mermaid;</script><script>
-const SALT="VoA1sl1dH1R/GHvHq/SbKQ==",ITER=150000;
+const SALT="1egCAx8KYn73E1Lp4a3GTQ==",ITER=150000;
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function keyOf(pw){const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
 return crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(SALT),iterations:ITER,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);}
@@ -1463,4 +1463,4 @@ const saved=sessionStorage.getItem("osp")||localStorage.getItem("osp");if(saved)
 </tbody>
 </table></div><ul>
 <li>이번 탭 포함 작업 크레딧: 안내 기준 약 854 (12/08 합계 약 1,879)</li>
-</ul></div></section></div></div></main><footer>마지막 원본 변경 2026-12-14 01:58 · 로컬 MD 기준 자동 생성 · 엑셀·노션은 별도 원본</footer></body></html>
+</ul></div></section></div></div></main><footer>마지막 원본 변경 2026-12-14 02:21 · 로컬 MD 기준 자동 생성 · 엑셀·노션은 별도 원본</footer></body></html>
